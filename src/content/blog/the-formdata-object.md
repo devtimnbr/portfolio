@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
 title: "Working with forms with vanilla JavaScript"
-description: "Today, we’re going to look at some modern JavaScript methods for working with forms and form data. Let’s dig in!"
+description: "Read form values, send them with fetch, and handle a submission in an Express route using the browser's FormData API."
 author: "Tim Neubauer"
 date: "06 Jan 2023"
 block: 770693
@@ -11,9 +11,9 @@ draft: false
 
 ## The FormData Object
 
-The FormData object is a powerful tool for handling form submissions in JavaScript. It allows you to easily send key-value pairs to a server, similar to how you would with a traditional HTML form. In this tutorial, we'll take a look at how to use the FormData object in a JavaScript project, and we'll also see how to handle the form submission on a Node.js backend using the express library.
+A form already knows which values belong together: its named inputs. `FormData` lets JavaScript use that same structure without collecting each field by hand. That makes it useful when a page should submit in the background, update without a reload, or add a value before sending the request.
 
-First, let's create a simple HTML form that we can use to submit data to a server:
+Here is a small form to work with. The `name` attributes are what FormData uses as keys, so they matter more than the labels or input IDs:
 
 ```html
 <form id="form">
@@ -27,7 +27,7 @@ First, let's create a simple HTML form that we can use to submit data to a serve
 </form>
 ```
 
-Next, we'll create a JavaScript file and import the FormData object:
+Create a FormData instance when the user submits the form:
 
 ```javascript
 const form = document.querySelector("form");
@@ -39,21 +39,21 @@ form.addEventListener("submit", (event) => {
 });
 ```
 
-In this code, we are selecting the form element and attaching a submit event listener to it. When the form is submitted, we prevent the default action (which would be to reload the page) and create a new FormData object using the form element as an argument.
+The browser's normal submission would navigate to the form's action URL. Here, `preventDefault()` keeps the page in place, and `new FormData(form)` reads the controls that have a `name` and are part of the submitted form.
 
-Now that we have our FormData object, we can use it to access the form data that was submitted. We can do this using the `get()` method, which takes the name of the form field as an argument and returns the value. For example, to get the name that was entered in the form, we could do the following:
+Use `get()` to read one value. It returns `null` when the key is missing, so check that possibility if the value is required:
 
 ```javascript
 const name = formData.get("name");
 ```
 
-We can also use the `set()` method to set the value of a form field. This is useful if we want to update the form data before sending it to the server. For example, to update the email field, we could do the following:
+You can change a value before sending it with `set()`:
 
 ```javascript
 formData.set("email", "new@email.com");
 ```
 
-Finally, we can use the FormData object to send the form data to a server using an HTTP request. For example, to send the form data using the fetch() function, we could do the following:
+To send the form, pass the FormData object as the request body. The browser will set the multipart content type and its boundary for you; don't set that header manually.
 
 ```javascript
 fetch("/api/submit", {
@@ -62,24 +62,21 @@ fetch("/api/submit", {
 });
 ```
 
-This will send a POST request to the `/api/submit` endpoint with the form data as the request body.
+This example sends a `POST` request to `/api/submit`. The server needs middleware that understands multipart form data to read this particular request format.
 
 ### Node.js Backend
 
-Now let's take a look at how we can handle this form submission on the backend. Here is an example of how we can do this using the express library in Node.js:
+Here is the route shape on an Express server. Express does not parse multipart bodies on its own; add middleware such as Multer before reading `req.body`:
 
 ```javascript
 const express = require("express");
-const bodyParser = require("body-parser");
+const multer = require("multer");
 
 const app = express();
+const upload = multer();
 
-app.use(bodyParser.urlencoded({ extended: false }));
-app.use(bodyParser.json());
-
-app.post("/api/submit", (req, res) => {
-  const name = req.body.name;
-  const email = req.body.email;
+app.post("/api/submit", upload.none(), (req, res) => {
+  const { name, email } = req.body;
 
   console.log(`Name: ${name}`);
   console.log(`Email: ${email}`);
@@ -92,8 +89,6 @@ app.listen(3000, () => {
 });
 ```
 
-This backend code creates an express server and sets up a route for the `/api/submit` endpoint. When the server receives a `POST` request to this endpoint, it will parse the request body and extract the name and email fields. It will then log these values to the console and send a response back to the client.
+`upload.none()` handles a multipart form with text fields and no files. After the middleware runs, those values are available on `req.body`. If your form includes file inputs, use Multer's file-handling methods instead and validate the uploaded files before using them.
 
-One important thing to note is that we are using the body-parser middleware to parse the request body. This is necessary because the default behavior of the express server is to not parse the request body for POST requests. The body-parser middleware will parse the request body and attach the resulting object to the req.body property, which we can then access to get the form data.
-
-And that's it! With just a few lines of code, we were able to use the FormData object in a JavaScript frontend to easily send form data to a Node.js backend, where we were able to process and handle the data as needed. Whether you're working on a simple form or a more complex application, the FormData object is a powerful tool that can help you manage form submissions with ease."
+The useful part of FormData is how little ceremony it adds: give your controls names, create the object from the form, and pass it to `fetch`. The browser handles the request encoding, while your server chooses middleware that matches it.

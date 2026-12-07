@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
 title: "Adding a Copy Code Button in Astro Markdown Code Blocks"
-description: 'In this blog post, we will be discussing how to add a "Copy Code" button to HTML code blocks using the Astro.build framework. However, the JavaScript code provided can also be used in any other HTML project.'
+description: "Add a small copy button to code examples rendered from Markdown in Astro, with feedback when a snippet reaches the clipboard."
 author: "Tim Neubauer"
 date: "14 Jan 2023"
 block: 771911
@@ -9,13 +9,13 @@ img: "/blog/copy-code.webp"
 draft: false
 ---
 
-## Introduction
+Code examples are useful until you need to copy one. On a short snippet, selecting the text is easy; on a long one, it is surprisingly easy to miss the first line or grab the line numbers too. A copy button removes that little bit of friction.
 
-Adding a “Copy Code” button to code blocks on your website can greatly enhance the user experience for your visitors. It allows users to quickly and easily copy code snippets from your website without having to manually select, copy and paste the code. This can save users time and improve their overall experience on your website.
+The approach here is deliberately small: Astro renders the Markdown as HTML, and a browser script finds each `<pre>` element and adds a button. The same script works on any page that uses ordinary HTML code blocks.
 
-## Preparing Astro Layout
+## Preparing the Astro Layout
 
-First, we'll create a new layout called "BlogPostLayout.astro". This layout will be used to display our Markdown files. Inside this layout, we'll later add some client-side JavaScript that will add the copy code button inside each `<pre>` tag of the generated HTML of the Markdown files.
+Put the script in the layout that renders your blog posts. The `<slot />` is where Astro inserts the page content, including the code blocks generated from Markdown:
 
 ```html
 ---
@@ -25,7 +25,7 @@ First, we'll create a new layout called "BlogPostLayout.astro". This layout will
 <slot />
 ```
 
-Since Astro provides Markdown and MDX pages with a special frontmatter layout property, we can specify or newly created Astro layout inside our markdown pages.
+Astro lets a Markdown file choose its layout through frontmatter. For example, a post can point to the layout like this:
 
 ````markdown
 ---
@@ -39,21 +39,16 @@ let hello = "world";
 ```
 ````
 
-## Adding the Copy Code Button
+## Adding the Copy Button
 
-Now comes the fun part. Inside our newly created layout we add some clientside javascript to render the button onto the dom. We start by defining a variable called "copyButtonLabel" and set its value to "Copy Code". This variable will be used to set the label of the copy button that we will be adding to the code blocks.
+Start with the button's default label, then collect the code blocks rendered on the page:
 
 ```javascript
 let copyButtonLabel = "Copy Code";
-```
-
-Next, we use the document.querySelectorAll function to select all the pre elements of the page. To make the selected elmenets iterable, we convert them into an array with the Array.from method and store it in the "codeBlock" variable.
-
-```javascript
 let codeBlocks = Array.from(document.querySelectorAll("pre"));
 ```
 
-For each code block, we create a new "div" element and set its "position" property to "relative". This will be used as a wrapper for the code block and will ensure that the copy button is positioned correctly in relation to the code block.
+Each `<pre>` gets a relatively positioned wrapper. That gives the button a stable corner to sit in without changing the layout of the code itself:
 
 ```javascript
 for (let codeBlock of codeBlocks) {
@@ -62,15 +57,13 @@ for (let codeBlock of codeBlocks) {
 }
 ```
 
-We then create a "button" element, assign it the class "copy-code" and set its inner HTML to the value of the "copyButtonLabel" variable.
+Create the button and position it over the top-right corner of the code block:
 
 ```javascript
 let copyButton = document.createElement("button");
 copyButton.className = "copy-code";
 copyButton.innerHTML = copyButtonLabel;
 ```
-
-The copy-code class is used to style the button. Since we created the wrapper element with the position: relative attribute, we set the position of copy-code to absolute.
 
 ```css
 .copy-code {
@@ -88,31 +81,23 @@ The copy-code class is used to style the button. Since we created the wrapper el
 }
 ```
 
-Back to JavaScript. We set the "tabindex" attribute of the code block to "0" and append the copy button to it. This will make the code block focusable and allow users to interact with it using the keyboard.
+Now attach the button to the code block and place the wrapper around it. Setting a `tabindex` makes the code block itself focusable from the keyboard:
 
 ```javascript
 codeBlock.setAttribute("tabindex", "0");
 codeBlock.appendChild(copyButton);
-```
 
-We then wrap the code block with the newly created "div" element and insert it before the code block in its parent element.
-
-```javascript
 codeBlock.parentNode.insertBefore(wrapper, codeBlock);
 wrapper.appendChild(codeBlock);
 ```
 
-Finally, we add a click event listener to the copy button and call the "copyCode" function when clicked.
+The button's click handler can pass both elements to a helper. The helper reads the rendered text from the nested `<code>` element and writes it to the clipboard:
 
 ```javascript
 copyButton.addEventListener("click", async () => {
   await copyCode(codeBlock, copyButton);
 });
-```
 
-The "copyCode" function is an asynchronous function that takes in the code block and button as arguments. It selects the "code" element within the code block, gets its inner text, and writes it to the clipboard using the "navigator.clipboard.writeText" method.
-
-```javascript
 async function copyCode(block, button) {
   let code = block.querySelector("code");
   let text = code.innerText;
@@ -121,7 +106,7 @@ async function copyCode(block, button) {
 }
 ```
 
-To provide visual feedback that the code has been copied, the button's inner text is changed to "Code Copied" and after 700ms it will be set to default value.
+Give the reader a quick confirmation by changing the label briefly after the copy succeeds:
 
 ```javascript
 async function copyCode(block, button) {
@@ -130,7 +115,6 @@ async function copyCode(block, button) {
 
   await navigator.clipboard.writeText(text);
 
-  // visual feedback that task is completed
   button.innerText = "Code Copied";
 
   setTimeout(() => {
@@ -139,7 +123,7 @@ async function copyCode(block, button) {
 }
 ```
 
-That's it! Your astro layout should look like this.
+Putting it together, the layout script looks like this:
 
 ```html
 ---
@@ -159,7 +143,6 @@ That's it! Your astro layout should look like this.
 
     codeBlock.setAttribute("tabindex", "0");
     codeBlock.appendChild(copyButton);
-    // wrap codebock with relative parent element
     codeBlock.parentNode.insertBefore(wrapper, codeBlock);
     wrapper.appendChild(codeBlock);
 
@@ -173,8 +156,6 @@ That's it! Your astro layout should look like this.
     let text = code.innerText;
 
     await navigator.clipboard.writeText(text);
-
-    // visual feedback that task is completed
     button.innerText = "Code Copied";
 
     setTimeout(() => {
@@ -186,4 +167,4 @@ That's it! Your astro layout should look like this.
 <slot />
 ```
 
-With this JavaScript code, you can easily add a "Copy Code" button to any code blocks on your website, making it more user-friendly and efficient for your users. The code is easy to understand and you can customize it to fit your needs.
+That is the whole interaction: find the snippets, add one button to each, and confirm the copy. The Clipboard API requires a secure context in modern browsers, so test the page over HTTPS (or on localhost) when you try it outside your local setup. You can adjust the label and styles to match the rest of your site.
