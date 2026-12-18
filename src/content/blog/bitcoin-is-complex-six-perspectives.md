@@ -1,6 +1,7 @@
 ---
 title: 'Six Ways to Look at Bitcoin: Notes on Building Bitcoin Is Complex'
 description: 'Bitcoin Is Complex explains Bitcoin through money history, economics, mathematics, computer science, physics and biology. Why I chose that structure, how the site is built with Astro content collections, and what I learned from writing it.'
+metaDescription: 'Bitcoin through money history, economics, mathematics, computer science, physics and biology: why Bitcoin Is Complex is built that way, and how.'
 author: 'Tim Neubauer'
 date: '2024-02-18'
 block: 830989

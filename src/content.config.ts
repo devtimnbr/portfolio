@@ -7,6 +7,10 @@ const blog = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
+		// Optional overrides for search results and link previews. The title tag
+		// falls back to "<title> | Tim Neubauer", the description to `description`.
+		metaTitle: z.string().max(65).optional(),
+		metaDescription: z.string().max(160).optional(),
 		author: z.string().default('Tim Neubauer'),
 		date: z.coerce.date(),
 		// Bitcoin block height at publication, shown next to the date.

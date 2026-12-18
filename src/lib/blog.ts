@@ -18,3 +18,8 @@ export function readingTime(markdown: string): number {
 	const words = prose.split(/\s+/).filter(Boolean).length
 	return Math.max(1, Math.round(words / 220))
 }
+
+/** Share image of a post, rendered as PNG by src/pages/og/[slug].png.ts. */
+export function ogImagePath(post: Post): string {
+	return `/og/${post.id}.png`
+}

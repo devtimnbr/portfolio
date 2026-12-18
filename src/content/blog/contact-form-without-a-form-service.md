@@ -1,6 +1,8 @@
 ---
 title: 'A Contact Form Without a Form Service: Cloudflare Workers, JMAP and No JavaScript Required'
 description: 'How the contact form on ahoiweb.de sends mail from a Cloudflare Worker through my own mail server: origin checks, honeypot, rate limits, and a form that still works with JavaScript turned off.'
+metaTitle: 'Contact Form Without a Form Service: Cloudflare Workers + JMAP'
+metaDescription: 'A contact form that sends mail from a Cloudflare Worker through my own mail server via JMAP: origin checks, honeypot, rate limits, no JavaScript needed.'
 author: 'Tim Neubauer'
 date: '2026-11-08'
 block: 975056

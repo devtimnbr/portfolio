@@ -1,6 +1,8 @@
 ---
 title: 'A Server That Forgets Everything on Reboot: My NixOS Setup with Flakes, Impermanence and sops'
 description: 'My server and my Mac now come from one Nix flake. Every file is a module, the disk layout is code, the root filesystem lives in RAM, and secrets are encrypted in Git. Here is how the pieces fit together.'
+metaTitle: 'My NixOS Setup: Flakes, Impermanence and sops'
+metaDescription: 'One Nix flake for my server and my Mac: every file a module, the disk layout as code, the root filesystem in RAM and secrets encrypted in Git.'
 author: 'Tim Neubauer'
 date: '2026-03-22'
 block: 941703

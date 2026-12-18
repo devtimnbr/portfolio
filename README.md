@@ -21,6 +21,8 @@ pnpm preview
 - `src/pages/index.astro`: home page (hello, about, projects, blog teaser, contact).
 - `src/data/projects.ts`: project cards, the smaller open-source list and the stack list. Screenshots live in `src/assets/projects/`.
 - `src/content/blog/*.md`: blog posts. Schema in `src/content.config.ts`. `draft: true` hides a post in production builds; `block` is the Bitcoin block height at publication.
+- Share images: every post gets `/og/<id>.png`, rendered at build time from its WebP cover in `public/blog/` (`src/pages/og/[slug].png.ts`). Home and blog index use `public/og/home.jpg` and `public/og/blog.jpg`. Long post titles or descriptions can be shortened for search and previews with `metaTitle` (max 65) and `metaDescription` (max 160).
+- `src/lib/origin.ts`: production vs. preview origin. Preview builds (`WORKERS_CI_BRANCH` other than `main`) point share URLs at their workers.dev alias and set `noindex`.
 - `src/layouts/`: `BaseLayout` (meta tags, nav, footer) and `BlogPostLayout`.
 - `src/styles.css`: Tailwind 4 theme (colours, fonts), custom utilities (`container-x`, `label`, `display`, `serif-accent`) and article prose styles.
 - `src/pages/rss.xml.ts`: RSS feed. The sitemap comes from `@astrojs/sitemap`.

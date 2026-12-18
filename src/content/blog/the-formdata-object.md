@@ -1,6 +1,7 @@
 ---
 title: "Working with forms with vanilla JavaScript"
 description: "Read form values, send them with fetch, and handle a submission in an Express route using the browser's FormData API."
+metaTitle: 'Working with Forms in Vanilla JavaScript: The FormData API'
 author: "Tim Neubauer"
 date: "06 Jan 2023"
 block: 770693

@@ -6,8 +6,8 @@ import { site } from '../constants/socials'
 export async function GET(context: APIContext) {
 	const posts = await getPosts()
 	return rss({
-		title: `${site.name} | Blog`,
-		description: 'Notes on building for the web by Tim Neubauer.',
+		title: `Writing by ${site.name}`,
+		description: 'Articles on building websites and web apps with Astro and Cloudflare Workers, real-time multiplayer games, self-hosting with Nix, and Bitcoin.',
 		site: context.site!,
 		items: posts.map((post) => ({
 			title: post.data.title,

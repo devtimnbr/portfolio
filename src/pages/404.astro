@@ -4,7 +4,11 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import { site } from '../constants/socials'
 ---
 
-<BaseLayout title={`404 | ${site.name}`} description="This page does not exist.">
+<BaseLayout
+	title={`Page Not Found | ${site.name}`}
+	description="This page does not exist (anymore). The latest writing and projects are one click away."
+	noindex
+	canonical={false}>
 	<section class="container-x flex min-h-[70vh] flex-col justify-center pt-32">
 		<p class="font-mono text-xs"><span class="text-accent">404</span> <span class="text-fg">_not-found</span></p>
 		<h1 class="display mt-8 text-[clamp(3rem,10vw,9rem)]">

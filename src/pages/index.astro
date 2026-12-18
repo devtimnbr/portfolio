@@ -8,16 +8,27 @@ import PostList from '../components/PostList.astro'
 import ContactForm from '../components/ContactForm.astro'
 import LocalTime from '../components/LocalTime.astro'
 import CodeWindow from '../components/CodeWindow.astro'
-import { socials } from '../constants/socials'
+import { site, socials } from '../constants/socials'
+import { productionOrigin } from '../lib/origin'
 import { projects, smallProjects, stack } from '../data/projects'
 import { getPosts } from '../lib/blog'
 import portrait from '../assets/tim.jpg'
 
 const latestPosts = (await getPosts()).slice(0, 4)
 
+const website = {
+	'@type': 'WebSite',
+	'@id': `${productionOrigin}/#website`,
+	url: `${productionOrigin}/`,
+	name: site.name,
+	description: site.description,
+	inLanguage: 'en',
+	publisher: { '@id': `${productionOrigin}/#person` },
+}
+
 ---
 
-<BaseLayout>
+<BaseLayout shareTitle="Tim Neubauer, Senior Full-Stack Engineer" jsonLd={website}>
 	<!-- hero -->
 	<section id="hello" class="container-x pt-32 sm:pt-40 lg:pt-44">
 		<div class="grid items-end gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">

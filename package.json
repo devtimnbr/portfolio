@@ -38,6 +38,7 @@
 		"@iconify-json/akar-icons": "^1.2.7",
 		"prettier": "^3.10.3",
 		"prettier-plugin-astro": "^1.1.2",
+		"sharp": "^0.35.6",
 		"typescript": "^6.0.3",
 		"wrangler": "^4.175.0"
 	}

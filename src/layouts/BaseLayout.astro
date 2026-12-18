@@ -8,26 +8,56 @@ import { ConsentScript, ConsentBanner, ConsentDialog } from 'c15t/astro/componen
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import CommandPalette from '../components/CommandPalette.astro'
-import { site } from '../constants/socials'
+import { site, socials } from '../constants/socials'
+import { buildOrigin, isPreview, productionOrigin } from '../lib/origin'
 
 interface Props {
+	/** Full content of the <title> tag. */
 	title?: string
+	/** Shorter title for link previews, without the site name. Defaults to `title`. */
+	shareTitle?: string
 	description?: string
+	/** Share image, 1200 × 630 PNG or JPEG, path relative to the site root. */
 	image?: string
 	imageAlt?: string
 	article?: { publishedTime: Date; author: string; tags?: string[] }
+	/** schema.org data for this page, added to the site-wide Person entry. */
+	jsonLd?: Record<string, unknown>
+	noindex?: boolean
+	/** Pages without a stable URL of their own (404) have no canonical. */
+	canonical?: boolean
 }
 
 const {
 	title = site.title,
+	shareTitle = title,
 	description = site.description,
-	image = '/og-image.png',
-	imageAlt = 'Tim Neubauer, senior full-stack engineer',
+	image = '/og/home.jpg',
+	imageAlt = 'Tim Neubauer, senior full-stack engineer in Greifswald: "I build websites, web apps and APIs, and keep them running."',
 	article,
+	jsonLd,
+	noindex = false,
+	canonical: hasCanonical = true,
 } = Astro.props
 
-const canonical = new URL(Astro.url.pathname, Astro.site)
-const ogImage = new URL(image, Astro.site)
+const canonical = new URL(Astro.url.pathname, productionOrigin)
+const shareUrl = new URL(Astro.url.pathname, buildOrigin)
+const ogImage = new URL(image, buildOrigin)
+const ogImageType = image.endsWith('.png') ? 'image/png' : 'image/jpeg'
+
+const person = {
+	'@type': 'Person',
+	'@id': `${productionOrigin}/#person`,
+	name: site.name,
+	url: `${productionOrigin}/`,
+	jobTitle: 'Senior Full-Stack Engineer',
+	address: { '@type': 'PostalAddress', addressLocality: 'Greifswald', addressCountry: 'DE' },
+	sameAs: [socials.github, socials.x, socials.ahoiweb],
+}
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@graph': [person, ...(jsonLd ? [jsonLd] : [])],
+}
 ---
 
 <!doctype html>
@@ -40,7 +70,8 @@ const ogImage = new URL(image, Astro.site)
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="author" content={site.name} />
-		<link rel="canonical" href={canonical} />
+		{(noindex || isPreview) && <meta name="robots" content="noindex" />}
+		{hasCanonical && <link rel="canonical" href={canonical} />}
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<link rel="alternate" type="application/rss+xml" title={`${site.name} | Writing`} href="/rss.xml" />
 
@@ -54,10 +85,13 @@ const ogImage = new URL(image, Astro.site)
 		<meta property="og:type" content={article ? 'article' : 'website'} />
 		<meta property="og:site_name" content={site.name} />
 		<meta property="og:locale" content="en_US" />
-		<meta property="og:title" content={title} />
+		<meta property="og:title" content={shareTitle} />
 		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonical} />
+		{hasCanonical && <meta property="og:url" content={shareUrl} />}
 		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:type" content={ogImageType} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={imageAlt} />
 		{
 			article && (
@@ -69,7 +103,13 @@ const ogImage = new URL(image, Astro.site)
 			)
 		}
 		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:site" content="@_tndev" />
 		<meta name="twitter:creator" content="@_tndev" />
+		<meta name="twitter:title" content={shareTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={imageAlt} />
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
 		<ConsentScript />
 		<ClientRouter />

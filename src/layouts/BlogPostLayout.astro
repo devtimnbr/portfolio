@@ -4,7 +4,8 @@ import { Icon } from 'astro-icon/components'
 import BaseLayout from './BaseLayout.astro'
 import ContactCTA from '../components/ContactCTA.astro'
 import TableOfContents from '../components/TableOfContents.astro'
-import { formatDate, readingTime, type Post } from '../lib/blog'
+import { formatDate, ogImagePath, readingTime, type Post } from '../lib/blog'
+import { productionOrigin } from '../lib/origin'
 import { site } from '../constants/socials'
 
 interface Props {
@@ -15,15 +16,40 @@ interface Props {
 }
 
 const { post, headings, newer, older } = Astro.props
-const { title, description, date, block, img, imgAlt, author, tags } = post.data
+const { title, description, metaTitle, metaDescription, date, block, img, imgAlt, author, tags } = post.data
+
+// Search results cut titles at roughly 60 characters. Long post titles go without the site name.
+const withSiteName = `${title} | ${site.name}`
+const pageTitle = metaTitle ?? (withSiteName.length <= 65 ? withSiteName : title)
+const metaDesc = metaDescription ?? description
+const url = `${productionOrigin}/blog/${post.id}/`
+const ogImage = ogImagePath(post)
+
+const blogPosting = {
+	'@type': 'BlogPosting',
+	'@id': `${url}#article`,
+	mainEntityOfPage: url,
+	url,
+	headline: title,
+	description: metaDesc,
+	image: `${productionOrigin}${ogImage}`,
+	datePublished: date.toISOString(),
+	inLanguage: 'en',
+	keywords: tags,
+	author: { '@id': `${productionOrigin}/#person` },
+	publisher: { '@id': `${productionOrigin}/#person` },
+	isPartOf: { '@id': `${productionOrigin}/blog/#blog` },
+}
 ---
 
 <BaseLayout
-	title={`${title} | ${site.name}`}
-	description={description}
-	image={img}
+	title={pageTitle}
+	shareTitle={title}
+	description={metaDesc}
+	image={ogImage}
 	imageAlt={imgAlt ?? title}
-	article={{ publishedTime: date, author, tags }}>
+	article={{ publishedTime: date, author, tags }}
+	jsonLd={blogPosting}>
 	<article>
 		<header class="container-x pt-32 sm:pt-40">
 			<a href="/blog/" class="label inline-flex items-center gap-2 transition-colors hover:text-fg">
@@ -166,8 +192,33 @@ const { title, description, date, block, img, imgAlt, author, tags } = post.data
 		document.querySelectorAll('[data-article] h2[id]').forEach((h) => tocObserver?.observe(h))
 	}
 
+	// Turns <figure data-before-after> into a comparison slider. The range input
+	// sits invisibly over the images, so dragging, clicking and arrow keys all work.
+	function initBeforeAfter() {
+		for (const figure of document.querySelectorAll<HTMLElement>('[data-before-after]')) {
+			if (figure.classList.contains('is-ready')) continue
+			const stage = figure.querySelector<HTMLElement>('.ba-stage')
+			if (!stage) continue
+			const handle = document.createElement('span')
+			handle.className = 'ba-handle'
+			handle.setAttribute('aria-hidden', 'true')
+			handle.textContent = '⇔'
+			const range = document.createElement('input')
+			range.type = 'range'
+			range.className = 'ba-range'
+			range.min = '0'
+			range.max = '100'
+			range.value = '50'
+			range.setAttribute('aria-label', 'Compare the old and the new site: left shows before, right shows after')
+			range.addEventListener('input', () => stage.style.setProperty('--pos', `${range.value}%`))
+			stage.append(handle, range)
+			figure.classList.add('is-ready')
+		}
+	}
+
 	document.addEventListener('astro:page-load', () => {
 		initCopyButtons()
 		initToc()
+		initBeforeAfter()
 	})
 </script>

@@ -7,7 +7,7 @@ export const socials = {
 
 export const site = {
 	name: 'Tim Neubauer',
-	title: 'Tim Neubauer | Senior Full-Stack Engineer',
+	title: 'Tim Neubauer | Senior Full-Stack Engineer in Greifswald',
 	description:
-		'Tim Neubauer is a senior full-stack engineer in Greifswald, Germany. He builds websites, web apps and APIs, from the interface to the server they run on.',
+		'Senior full-stack engineer in Greifswald, Germany. I build websites, web apps and APIs with TypeScript, Astro and Svelte, and keep them running.',
 }

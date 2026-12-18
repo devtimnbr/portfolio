@@ -1,6 +1,7 @@
 ---
 title: 'nix run github:devtimnbr/vimhouse: My Editor as a Nix Flake'
 description: 'I moved my Neovim setup from a copied Lua config to a Nix flake built with NixVim. Plugins, language servers and formatters now come from one pinned lock file, and the whole editor starts on any machine with one command.'
+metaDescription: 'My Neovim setup as a Nix flake built with NixVim: plugins, language servers and formatters pinned in one lock file, started anywhere with one command.'
 author: 'Tim Neubauer'
 date: '2025-12-21'
 block: 928839

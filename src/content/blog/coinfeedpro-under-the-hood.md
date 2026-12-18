@@ -1,6 +1,7 @@
 ---
 title: 'COINFEEDPRO Under the Hood: RSS, FinBERT and Live Updates with Flask'
 description: 'COINFEEDPRO collects crypto news from several RSS feeds, rates the mood of every headline with a finance language model and pushes new articles to the browser without a reload. Here is how the pieces work, and the bug that made it stop.'
+metaDescription: 'How COINFEEDPRO collects crypto news from RSS feeds, rates every headline with FinBERT and pushes new articles to the browser live with Flask.'
 author: 'Tim Neubauer'
 date: '2024-07-14'
 block: 852123
