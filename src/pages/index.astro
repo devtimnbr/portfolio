@@ -7,6 +7,7 @@ import ProjectCard from '../components/ProjectCard.astro'
 import PostList from '../components/PostList.astro'
 import ContactForm from '../components/ContactForm.astro'
 import LocalTime from '../components/LocalTime.astro'
+import CodeWindow from '../components/CodeWindow.astro'
 import { socials } from '../constants/socials'
 import { projects, smallProjects, stack } from '../data/projects'
 import { getPosts } from '../lib/blog'
@@ -14,12 +15,6 @@ import portrait from '../assets/tim.jpg'
 
 const latestPosts = (await getPosts()).slice(0, 4)
 
-const facts = [
-	{ label: 'Based in', value: 'Greifswald, Germany' },
-	{ label: 'Studio', value: 'Ahoi Web', href: socials.ahoiweb },
-	{ label: 'Builds', value: 'Websites, web apps, APIs' },
-	{ label: 'Works with', value: 'TypeScript, Astro, Svelte, Go' },
-]
 ---
 
 <BaseLayout>
@@ -32,7 +27,7 @@ const facts = [
 						<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60"></span>
 						<span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
 					</span>
-					Tim Neubauer · Senior full-stack engineer
+					<span class="normal-case">~/tim</span> · senior full-stack engineer
 				</p>
 				<h1 class="display mt-8 text-[clamp(2.9rem,8.4vw,7.5rem)]">
 					I build websites, web apps and APIs, <span class="serif-accent">and keep them running.</span>
@@ -73,29 +68,14 @@ const facts = [
 			</figure>
 		</div>
 
-		<dl class="reveal mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line [animation-delay:220ms] lg:grid-cols-4">
-			{
-				facts.map((fact) => (
-					<div class="bg-ink px-5 py-5">
-						<dt class="label">{fact.label}</dt>
-						<dd class="mt-2 text-sm font-medium sm:text-base">
-							{fact.href ? (
-								<a class="link-underline" href={fact.href}>
-									{fact.value}
-								</a>
-							) : (
-								fact.value
-							)}
-						</dd>
-					</div>
-				))
-			}
-		</dl>
+		<div class="reveal mt-20 [animation-delay:220ms]">
+			<CodeWindow />
+		</div>
 	</section>
 
 	<!-- work -->
 	<section id="work" class="container-x mt-32 sm:mt-44">
-		<SectionHeading index="01" label="Selected work">
+		<SectionHeading index="01" name="_work" comment="all of them live, click around">
 			Things I'm building <span class="serif-accent">and running</span> right now.
 		</SectionHeading>
 
@@ -135,7 +115,7 @@ const facts = [
 
 	<!-- about -->
 	<section id="about" class="container-x mt-32 sm:mt-44">
-		<SectionHeading index="02" label="About">
+		<SectionHeading index="02" name="_about-me" comment="a short overview of who I am">
 			Self-taught, agency-trained, <span class="serif-accent">still curious.</span>
 		</SectionHeading>
 
@@ -179,7 +159,7 @@ const facts = [
 
 	<!-- writing -->
 	<section id="writing" class="container-x mt-32 sm:mt-44">
-		<SectionHeading index="03" label="Writing">
+		<SectionHeading index="03" name="_writing" comment="notes, essays and how-tos">
 			Notes from <span class="serif-accent">the workbench.</span>
 		</SectionHeading>
 		<div class="mt-16">
@@ -193,7 +173,7 @@ const facts = [
 
 	<!-- contact -->
 	<section id="contact" class="container-x mt-32 sm:mt-44">
-		<SectionHeading index="04" label="Contact">
+		<SectionHeading index="04" name="_contact-me" comment="say hello">
 			Have a project in mind? <span class="serif-accent">Let's talk.</span>
 		</SectionHeading>
 		<div class="mt-16 grid gap-16 lg:grid-cols-[1fr_1.4fr]">

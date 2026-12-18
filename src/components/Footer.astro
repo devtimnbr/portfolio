@@ -1,6 +1,12 @@
 ---
 import { Icon } from 'astro-icon/components'
 import { socials } from '../constants/socials'
+import LocalTime from './LocalTime.astro'
+
+// Cloudflare Pages exposes branch and commit at build time.
+const branch = process.env.CF_PAGES_BRANCH ?? 'local'
+const commit = (process.env.CF_PAGES_COMMIT_SHA ?? 'dev').slice(0, 7)
+const astroVersion = Astro.generator.replace(/^Astro v?/, '')
 
 const links = [
 	{ href: socials.github, label: 'GitHub', icon: 'akar-icons:github-fill' },
@@ -41,8 +47,23 @@ const year = new Date().getFullYear()
 		<div class="mt-12 flex flex-col gap-2 border-t border-line pt-6 font-mono text-xs text-muted sm:flex-row sm:justify-between">
 			<p>© {year} Tim Neubauer · Greifswald, Germany</p>
 			<p>
-				Built with <a class="link-underline" href="/blog/astro-4-to-7/">Astro 7</a>, hosted on Cloudflare.
+				Built with <a class="link-underline" href="/blog/astro-4-to-7/">Astro {astroVersion}</a>, hosted on Cloudflare.
 			</p>
+		</div>
+	</div>
+	<!-- editor-style status bar -->
+	<div class="border-t border-line bg-ink-2 font-mono text-[0.7rem] text-muted">
+		<div class="container-x flex h-8 items-center gap-5 overflow-hidden whitespace-nowrap">
+			<span class="flex items-center gap-1.5 text-accent">
+				<Icon name="akar-icons:github-fill" class="h-3 w-3" aria-hidden="true" />
+				<span><span class="sr-only">Branch </span>{branch}</span>
+			</span>
+			<span title="Commit of this build">{commit}</span>
+			<span class="hidden sm:inline">✓ 0 problems</span>
+			<span class="ml-auto hidden md:inline">UTF-8</span>
+			<span class="hidden md:inline">TypeScript</span>
+			<span class="hidden sm:inline">Astro {astroVersion}</span>
+			<span class="ml-auto sm:ml-0">Greifswald <LocalTime /></span>
 		</div>
 	</div>
 </footer>

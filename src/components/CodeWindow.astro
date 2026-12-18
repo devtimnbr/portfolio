@@ -1,0 +1,54 @@
+---
+import { socials } from '../constants/socials'
+import { projects } from '../data/projects'
+
+// The object below is rendered as code. Keep it truthful: it is the same data as the rest of the page.
+const k = 'text-syn-keyword'
+const v = 'text-syn-variable'
+const s = 'text-syn-string'
+const c = 'text-syn-comment italic'
+const slug = (title: string) => title.toLowerCase().replace(/\s+/g, '-')
+---
+
+<div class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line font-mono text-[0.8rem] leading-[1.75] sm:text-sm lg:grid-cols-[1.35fr_1fr]">
+	<!-- editor -->
+	<div class="min-w-0 bg-ink-2">
+		<div class="flex items-center gap-2 border-b border-line px-4 py-2.5">
+			<span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80"></span>
+			<span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80"></span>
+			<span class="h-2.5 w-2.5 rounded-full bg-[#28c840]/80"></span>
+			<span class="ml-3 rounded-md border border-line bg-ink px-2.5 py-0.5 text-xs text-fg-2">tim.ts</span>
+		</div>
+		<div class="flex">
+		<div class="shrink-0 select-none py-4 pr-4 pl-4 text-right text-muted/60" aria-hidden="true">
+			{Array.from({ length: 10 }, (_, i) => <span class="block">{i + 1}</span>)}
+		</div>
+		<pre
+			class="min-w-0 flex-1 overflow-x-auto py-4 pr-4 [&>span]:block"
+			aria-label="Profile as a TypeScript object"><span class={c}>// hi there, this is me as data</span><span><span class={k}>export const</span> <span class={v}>tim</span> = {'{'}</span><span>  role: <span class={s}>'Senior Full-Stack Engineer'</span>,</span><span>  location: <span class={s}>'Greifswald, Germany'</span>,</span><span>  studio: <a class:list={[s, 'link-underline']} href={socials.ahoiweb}>'ahoiweb.de'</a>,</span><span>  builds: [<span class={s}>'websites'</span>, <span class={s}>'web apps'</span>, <span class={s}>'APIs'</span>],</span><span>  stack: [<span class={s}>'TypeScript'</span>, <span class={s}>'Astro'</span>, <span class={s}>'Svelte'</span>, <span class={s}>'Go'</span>, <span class={s}>'Nix'</span>],</span><span>  github: <a class:list={[s, 'link-underline']} href={socials.github}>'@devtimnbr'</a>,</span><span>  learnedBy: <span class={s}>'shipping'</span>, <span class={c}>// self-taught</span></span><span>{'}'} <span class={k}>satisfies</span> <span class={v}>Engineer</span></span></pre>
+		</div>
+	</div>
+
+	<!-- terminal -->
+	<div class="min-w-0 bg-ink-2" aria-label="Terminal">
+		<div class="flex items-center justify-between border-b border-line px-4 py-2.5 text-xs text-muted">
+			<span>zsh — ~/tim</span>
+			<span class="hidden sm:inline">⌥⌘T</span>
+		</div>
+		<div class="space-y-1 px-4 py-4 text-fg-2">
+			<p class="type-line [animation-delay:300ms]"><span class="text-accent">❯</span> whoami</p>
+			<p class="type-line [animation-delay:600ms]">tim neubauer</p>
+			<p class="type-line pt-2 [animation-delay:1100ms]"><span class="text-accent">❯</span> ls projects/</p>
+			<p class="type-line flex flex-wrap gap-x-4 [animation-delay:1400ms]">
+				{projects.map((p) => <span class="text-syn-variable">{slug(p.title)}/</span>)}
+			</p>
+			<p class="type-line pt-2 [animation-delay:1900ms]"><span class="text-accent">❯</span> cat now.txt</p>
+			<p class="type-line [animation-delay:2200ms]">running Ahoi Web, dealing cards on Filz</p>
+			<p class="type-line pt-2 [animation-delay:2600ms]">
+				<span class="text-accent">❯</span> <span class="text-muted">press</span>{' '}
+				<kbd class="rounded border border-line-strong px-1.5 text-xs text-fg" data-shortcut-label>⌘K</kbd>{' '}
+				<span class="text-muted">to explore</span><span class="caret" aria-hidden="true"></span>
+			</p>
+		</div>
+	</div>
+</div>

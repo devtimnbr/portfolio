@@ -6,11 +6,14 @@ import { site } from '../constants/socials'
 
 <BaseLayout title={`404 | ${site.name}`} description="This page does not exist.">
 	<section class="container-x flex min-h-[70vh] flex-col justify-center pt-32">
-		<p class="label">Error 404</p>
+		<p class="font-mono text-xs"><span class="text-accent">404</span> <span class="text-fg">_not-found</span></p>
 		<h1 class="display mt-8 text-[clamp(3rem,10vw,9rem)]">
 			Lost <span class="serif-accent">at sea.</span>
 		</h1>
-		<p class="mt-8 max-w-lg text-lg text-fg-2">This page doesn't exist, or it moved somewhere else.</p>
+		<pre
+			class="mt-10 max-w-xl overflow-x-auto rounded-xl border border-line bg-ink-2 px-5 py-4 font-mono text-sm leading-relaxed"><span class="text-syn-keyword">throw new</span> <span class="text-syn-variable">NotFoundError</span>(<span class="text-syn-string">'this page sailed away'</span>)
+<span class="text-syn-comment italic">  at Router.resolve (timneubauer.dev)</span>
+<span class="text-syn-comment italic">  // try ⌘K, or one of the links below</span></pre>
 		<div class="mt-10 flex flex-wrap gap-3">
 			<a href="/" class="btn-primary">
 				<Icon name="akar-icons:arrow-left" class="h-4 w-4" /> Back home

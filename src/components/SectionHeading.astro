@@ -1,16 +1,23 @@
 ---
 interface Props {
 	index: string
-	label: string
+	/** editor-style section name, e.g. "_work" */
+	name: string
+	/** short line rendered as a code comment */
+	comment?: string
 	id?: string
 }
-const { index, label, id } = Astro.props
+const { index, name, comment, id } = Astro.props
 ---
 
-<div class="flex items-center gap-4 border-t border-line pt-5">
-	<span class="label text-accent!">{index}</span>
-	<span class="label">{label}</span>
+<div class="flex items-center justify-between gap-4 border-t border-line pt-5 font-mono text-xs">
+	<span class="flex items-center gap-3">
+		<span class="text-accent">{index}</span>
+		<span class="text-fg">{name}</span>
+	</span>
+	{comment && <span class="hidden text-syn-comment italic sm:inline">// {comment}</span>}
 </div>
 <h2 id={id} class="display mt-8 max-w-4xl text-4xl sm:text-6xl lg:text-7xl">
 	<slot />
 </h2>
+{comment && <p class="mt-4 font-mono text-xs text-syn-comment italic sm:hidden">// {comment}</p>}
