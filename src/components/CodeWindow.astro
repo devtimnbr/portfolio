@@ -81,6 +81,136 @@ const projectLinks = Object.fromEntries(projects.map((p) => [slug(p.title), p.li
 		'  \\_______/ ',
 	]
 
+	const TRAIN = [
+		'      (@@@)  (  )  (@)   ( )  @@',
+		'    ====        ________                ___________',
+		'_D _|  |_______/        \\__I_I_____===__|_________|',
+		' |(_)---  |   H\\________/ |   |        =|___ ___|',
+		' /     |  |   H  |  |     |   |         ||_| |_||',
+		'|      |  |   H  |__--------------------| [___] |',
+		'| ________|___H__/__|_____/[][]~\\_______|       |',
+		'|/ |   |-----------I_____I [][] []  D   |=======|__',
+		'__/ =| o |=-~~\\  /~~\\  /~~\\  /~~\\ ____Y___________|__',
+		' |/-=|___|=    ||    ||    ||    |_____/~\\___/',
+		'  \\_/      \\O=====O=====O=====O_/      \\_/',
+	]
+
+	const FORTUNES = [
+		'It works on my machine. So we ship the machine.',
+		'There are two hard things in computer science: cache invalidation, naming things, and off-by-one errors.',
+		'Weeks of coding can save you hours of planning.',
+		'The best code is the code you never had to write.',
+		'git push --force is not a deployment strategy.',
+		'Moin. Have you tried turning it off and on again?',
+		'A static site cannot go down at 3 a.m. Probably.',
+		'Every "quick fix" is a future blog post.',
+	]
+
+	function cowsay(text: string): string {
+		const words = text.split(/\s+/)
+		const lines: string[] = []
+		let current = ''
+		for (const word of words) {
+			if ((current + ' ' + word).trim().length > 32) {
+				lines.push(current.trim())
+				current = word
+			} else current += ' ' + word
+		}
+		if (current.trim()) lines.push(current.trim())
+		const width = Math.max(...lines.map((l) => l.length))
+		const pad = (l: string) => l + ' '.repeat(width - l.length)
+		const bubble =
+			lines.length === 1
+				? ['< ' + pad(lines[0]) + ' >']
+				: lines.map((l, i) => {
+						const [a, b] = i === 0 ? ['/', '\\'] : i === lines.length - 1 ? ['\\', '/'] : ['|', '|']
+						return a + ' ' + pad(l) + ' ' + b
+					})
+		return [
+			' ' + '_'.repeat(width + 2),
+			...bubble,
+			' ' + '-'.repeat(width + 2),
+			'        \\   ^__^',
+			'         \\  (oo)\\_______',
+			'            (__)\\       )\\/\\',
+			'                ||----w |',
+			'                ||     ||',
+		].join('\n')
+	}
+
+	function matrix(): Promise<void> {
+		return new Promise((resolve) => {
+			const canvas = document.createElement('canvas')
+			canvas.className = 'fixed inset-0 z-[90] cursor-pointer'
+			canvas.setAttribute('aria-hidden', 'true')
+			document.body.append(canvas)
+			const ctx = canvas.getContext('2d')!
+			const dpr = Math.min(window.devicePixelRatio || 1, 2)
+			const size = 16
+			let w = 0, h = 0, drops: number[] = []
+			const resize = () => {
+				w = canvas.width = innerWidth * dpr
+				h = canvas.height = innerHeight * dpr
+				canvas.style.width = innerWidth + 'px'
+				canvas.style.height = innerHeight + 'px'
+				drops = Array.from({ length: Math.ceil(w / (size * dpr)) }, () => Math.random() * -50)
+			}
+			resize()
+			const chars = '01010110{}[]<>()=>/*+-;:$#&|~ahoiTIMconstlet=>async'.split('')
+			ctx.fillStyle = '#0c0d10'
+			ctx.fillRect(0, 0, w, h)
+			let frame = 0
+			let raf = 0
+			const draw = () => {
+				frame++
+				if (frame % 2 === 0) {
+					ctx.fillStyle = 'rgba(12, 13, 16, 0.12)'
+					ctx.fillRect(0, 0, w, h)
+					ctx.font = (size * dpr) + 'px "Geist Mono Variable", monospace'
+					drops.forEach((y, i) => {
+						const ch = chars[(Math.random() * chars.length) | 0]
+						const x = i * size * dpr
+						ctx.fillStyle = Math.random() > 0.975 ? '#ff7a4d' : '#43d9ad'
+						ctx.fillText(ch, x, y * size * dpr)
+						if (y * size * dpr > h && Math.random() > 0.975) drops[i] = 0
+						else drops[i] = y + 1
+					})
+					if (frame > 60 && frame < 400) {
+						const msg = 'wake up, visitor… press any key'
+						ctx.font = '600 ' + (18 * dpr) + 'px "Geist Mono Variable", monospace'
+						const boxW = ctx.measureText(msg).width + 48 * dpr
+						const boxH = 56 * dpr
+						ctx.fillStyle = 'rgba(12, 13, 16, 0.92)'
+						ctx.fillRect((w - boxW) / 2, (h - boxH) / 2, boxW, boxH)
+						ctx.strokeStyle = '#43d9ad'
+						ctx.lineWidth = dpr
+						ctx.strokeRect((w - boxW) / 2, (h - boxH) / 2, boxW, boxH)
+						ctx.fillStyle = '#ececf1'
+						ctx.textAlign = 'center'
+						ctx.textBaseline = 'middle'
+						ctx.fillText(msg, w / 2, h / 2)
+						ctx.textAlign = 'start'
+						ctx.textBaseline = 'alphabetic'
+					}
+				}
+				raf = requestAnimationFrame(draw)
+			}
+			raf = requestAnimationFrame(draw)
+			const stop = () => {
+				cancelAnimationFrame(raf)
+				canvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400 }).onfinish = () => canvas.remove()
+				removeEventListener('keydown', stop, true)
+				removeEventListener('resize', resize)
+				clearTimeout(timer)
+				resolve()
+			}
+			const timer = setTimeout(stop, 9000)
+			addEventListener('keydown', stop, true)
+			addEventListener('resize', resize)
+			canvas.addEventListener('click', stop)
+		})
+	}
+
 	function setupTerminal() {
 		const root = document.querySelector<HTMLElement>('[data-terminal]')
 		if (!root || root.dataset.ready) return
@@ -144,7 +274,7 @@ const projectLinks = Object.fromEntries(projects.map((p) => [slug(p.title), p.li
 					'  contact       get in touch',
 					'  ahoi          set sail',
 					'  clear         clear the screen',
-					{ text: '  …and a few commands nobody documented.', className: 'text-muted' },
+					{ text: '  …plus a few classics nobody documented. think 90s unix.', className: 'text-muted' },
 				]),
 			whoami: () => print(['tim neubauer, senior full-stack engineer from Greifswald']),
 			ls: () =>
@@ -197,6 +327,43 @@ const projectLinks = Object.fromEntries(projects.map((p) => [slug(p.title), p.li
 			echo: (args) => print([args.join(' ')]),
 			date: () => print([new Date().toString()]),
 			pwd: () => print(['/home/tim']),
+			cowsay: (args) => {
+				const text = args.join(' ') || FORTUNES[(Math.random() * FORTUNES.length) | 0]
+				print([{ text: cowsay(text), className: 'leading-tight text-fg' }])
+			},
+			fortune: () => print([{ text: FORTUNES[(Math.random() * FORTUNES.length) | 0], className: 'text-syn-string' }]),
+			sl: async () => {
+				const pre = document.createElement('pre')
+				pre.className = 'text-[0.6rem] leading-tight text-fg sm:text-[0.7rem]'
+				pre.textContent = TRAIN.join('\n')
+				const lane = document.createElement('div')
+				lane.className = 'overflow-hidden'
+				lane.append(pre)
+				screen.insertBefore(lane, form)
+				scroll()
+				if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					lane.remove()
+					return print(['sl: the train left without you (reduced motion is on).'])
+				}
+				const from = lane.clientWidth
+				const to = -pre.scrollWidth
+				pre.style.width = 'max-content'
+				await pre.animate([{ transform: 'translateX(' + from + 'px)' }, { transform: 'translateX(' + to + 'px)' }], {
+					duration: 3800,
+					easing: 'linear',
+				}).finished
+				lane.remove()
+				print([{ text: 'choo choo. (you meant "ls", right?)', className: 'text-muted' }])
+			},
+			cmatrix: async () => {
+				if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+					return print(['cmatrix: reduced motion is on, the matrix stays still.'])
+				print([{ text: 'entering the matrix… (any key to exit)', className: 'text-syn-variable' }])
+				input.blur()
+				await matrix()
+				print(['welcome back.'])
+				input.focus({ preventScroll: true })
+			},
 			clear: () => {
 				screen.querySelectorAll(':scope > :not(form)').forEach((n) => n.remove())
 			},
