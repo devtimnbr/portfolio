@@ -1,83 +1,146 @@
 ---
+import { Image } from 'astro:assets'
 import { Icon } from 'astro-icon/components'
 import BaseLayout from '../layouts/BaseLayout.astro'
+import SectionHeading from '../components/SectionHeading.astro'
 import ProjectCard from '../components/ProjectCard.astro'
-import BlogPostList from '../components/BlogPostList.astro'
+import PostList from '../components/PostList.astro'
 import ContactForm from '../components/ContactForm.astro'
-import CTA from '../components/CTA.astro'
+import LocalTime from '../components/LocalTime.astro'
 import { socials } from '../constants/socials'
-import { projects, smallProjects } from '../data/projects'
+import { projects, smallProjects, stack } from '../data/projects'
+import { getPosts } from '../lib/blog'
+import portrait from '../assets/tim.jpg'
 
-const stack = [
-	{ icon: 'logos:typescript-icon', label: 'TypeScript' },
-	{ icon: 'logos:javascript', label: 'JavaScript' },
-	{ icon: 'logos:react', label: 'React' },
-	{ icon: 'logos:nextjs-icon', label: 'Next.js' },
-	{ icon: 'logos:svelte-icon', label: 'Svelte' },
-	{ icon: 'vscode-icons:file-type-astro', label: 'Astro' },
-	{ icon: 'logos:tailwindcss-icon', label: 'Tailwind CSS' },
-	{ icon: 'logos:nodejs-icon', label: 'Node.js' },
-	{ icon: 'logos:php', label: 'PHP' },
-	{ icon: 'skill-icons:wordpress', label: 'WordPress' },
-	{ icon: 'skill-icons:golang', label: 'Go' },
-	{ icon: 'logos:postgresql', label: 'PostgreSQL' },
-	{ icon: 'logos:docker-icon', label: 'Docker' },
-	{ icon: 'vscode-icons:file-type-nix', label: 'Nix' },
-	{ icon: 'logos:cloudflare-icon', label: 'Cloudflare' },
-	{ icon: 'cib:bitcoin', label: 'Bitcoin', class: 'text-[#f2a900]' },
+const latestPosts = (await getPosts()).slice(0, 4)
+
+const facts = [
+	{ label: 'Based in', value: 'Greifswald, Germany' },
+	{ label: 'Studio', value: 'Ahoi Web', href: socials.ahoiweb },
+	{ label: 'Builds', value: 'Websites, web apps, APIs' },
+	{ label: 'Works with', value: 'TypeScript, Astro, Svelte, Go' },
 ]
 ---
 
 <BaseLayout>
-	<header id="hello" class="flex w-full flex-col-reverse items-center md:flex-row">
-		<div class="mt-10 w-full flex-1">
-			<p class="text-lg font-medium">Hi all, I am</p>
-			<h1 class="font-medium">Tim Neubauer</h1>
-			<p class="text-gradient subheading mt-2 font-medium">&gt; Senior Full-Stack Engineer</p>
-			<div class="mt-9 flex flex-col space-y-1 font-medium">
-				<p class="comment">// personal data</p>
-				<p>
-					<span class="text-keyword">let </span><span class="text-variable">location</span>{' = '}
-					<span class="text-string">"Greifswald, Germany"</span>
+	<!-- hero -->
+	<section id="hello" class="container-x pt-32 sm:pt-40 lg:pt-44">
+		<div class="grid items-end gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
+			<div class="reveal">
+				<p class="label flex items-center gap-2.5">
+					<span class="relative flex h-2 w-2">
+						<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60"></span>
+						<span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+					</span>
+					Tim Neubauer · Senior full-stack engineer
 				</p>
-				<p>
-					<span class="text-keyword">let </span><span class="text-variable">studio</span>{' = '}
-					<a class="text-string" href={socials.ahoiweb}>"ahoiweb.de"</a>
+				<h1 class="display mt-8 text-[clamp(2.9rem,8.4vw,7.5rem)]">
+					I build websites, web apps and APIs, <span class="serif-accent">and keep them running.</span>
+				</h1>
+				<p class="mt-8 max-w-xl text-lg leading-relaxed text-fg-2">
+					From the interface people use to the servers it runs on. I work with small businesses
+					and freelancers through my studio Ahoi Web.
 				</p>
-				<p class="comment pt-4">// list of my social links</p>
-				<p class="break-all sm:break-normal">
-					<span class="text-keyword">const </span><span class="text-variable">github</span>{' = '}
-					<a class="text-string" href={socials.github}>“{socials.github}”</a>
-				</p>
-				<p class="break-all sm:break-normal">
-					<span class="text-keyword">const </span><span class="text-variable">x</span>{' = '}
-					<a class="text-string" href={socials.x}>“{socials.x}”</a>
-				</p>
-
-				<CTA />
+				<div class="mt-10 flex flex-wrap gap-3">
+					<a href="#contact" class="btn-primary">
+						Start a project
+						<Icon name="akar-icons:arrow-right" class="h-4 w-4" />
+					</a>
+					<a href="#work" class="btn-ghost">
+						Selected work
+						<Icon name="akar-icons:arrow-down" class="h-4 w-4" />
+					</a>
+				</div>
 			</div>
-		</div>
-		<div class="flex flex-1 items-center justify-center">
-			<img src="/hello.svg" alt="Cartoon avatar of Tim waving hello" width="520" height="520" />
-		</div>
-	</header>
 
-	<section id="about" class="mx-auto flex max-w-6xl flex-col-reverse items-center gap-x-16 md:flex-row">
-		<div class="flex flex-1 items-center justify-center">
-			<ul class="showcase mt-12 flex flex-wrap justify-center gap-16" aria-label="Tools I work with">
+			<figure class="reveal relative mx-auto w-full max-w-xs [animation-delay:120ms] lg:max-w-none">
+				<div class="overflow-hidden rounded-2xl border border-line">
+					<Image
+						src={portrait}
+						alt="Portrait of Tim Neubauer, smiling, at a wooden table with a small lighthouse figure"
+						widths={[320, 480, 640]}
+						sizes="(min-width: 1024px) 20rem, 20rem"
+						loading="eager"
+						class="aspect-[4/5] w-full object-cover grayscale-[35%] transition duration-700 hover:grayscale-0"
+					/>
+				</div>
+				<figcaption class="mt-3 flex items-center justify-between font-mono text-xs text-muted">
+					<span class="flex items-center gap-1.5">
+						<Icon name="akar-icons:location" class="h-3.5 w-3.5" /> Greifswald
+					</span>
+					<span><LocalTime /> local</span>
+				</figcaption>
+			</figure>
+		</div>
+
+		<dl class="reveal mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line [animation-delay:220ms] lg:grid-cols-4">
+			{
+				facts.map((fact) => (
+					<div class="bg-ink px-5 py-5">
+						<dt class="label">{fact.label}</dt>
+						<dd class="mt-2 text-sm font-medium sm:text-base">
+							{fact.href ? (
+								<a class="link-underline" href={fact.href}>
+									{fact.value}
+								</a>
+							) : (
+								fact.value
+							)}
+						</dd>
+					</div>
+				))
+			}
+		</dl>
+	</section>
+
+	<!-- work -->
+	<section id="work" class="container-x mt-32 sm:mt-44">
+		<SectionHeading index="01" label="Selected work">
+			Things I'm building <span class="serif-accent">and running</span> right now.
+		</SectionHeading>
+
+		<div class="mt-16 grid gap-x-10 gap-y-20 lg:grid-cols-2">
+			{projects.map((project, i) => <ProjectCard {...project} index={i} featured={i === 0 || i === projects.length - 1} />)}
+		</div>
+
+		<div class="mt-28">
+			<div class="flex items-baseline justify-between gap-4">
+				<h3 class="text-xl font-medium tracking-[-0.02em]">Smaller tools, still open source</h3>
+				<a href={socials.github} class="label link-underline hidden sm:inline">All on GitHub</a>
+			</div>
+			<ul class="mt-6 border-b border-line">
 				{
-					stack.map((item) => (
-						<li title={item.label}>
-							<Icon name={item.icon} class={item.class} aria-label={item.label} role="img" />
+					smallProjects.map((item) => (
+						<li class="border-t border-line">
+							<a
+								href={item.href}
+								rel="noopener"
+								class="group grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[16rem_1fr_auto] sm:items-baseline">
+								<span class="font-mono text-sm text-fg transition-colors group-hover:text-accent">{item.title}</span>
+								<span class="text-fg-2">
+									{item.description}
+									<span class="mt-1 block font-mono text-xs text-muted">{item.stack}</span>
+								</span>
+								<Icon
+									name="akar-icons:arrow-up-right"
+									class="hidden h-4 w-4 text-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent sm:block"
+								/>
+							</a>
 						</li>
 					))
 				}
 			</ul>
 		</div>
-		<div class="flex-1">
-			<h2 class="text-4xl font-medium">_about-me</h2>
-			<p class="comment mt-2">// a short overview of who I am</p>
-			<div class="mt-9 space-y-4 leading-relaxed">
+	</section>
+
+	<!-- about -->
+	<section id="about" class="container-x mt-32 sm:mt-44">
+		<SectionHeading index="02" label="About">
+			Self-taught, agency-trained, <span class="serif-accent">still curious.</span>
+		</SectionHeading>
+
+		<div class="mt-16 grid gap-16 lg:grid-cols-[1.4fr_1fr]">
+			<div class="max-w-2xl space-y-5 text-lg leading-relaxed text-fg-2">
 				<p>
 					I'm a senior full-stack engineer from Greifswald on the Baltic coast. I taught myself to code,
 					first with online courses and certificates, then by shipping real projects. Years of agency work
@@ -91,53 +154,60 @@ const stack = [
 					care about pages that load fast and still work without JavaScript.
 				</p>
 				<p>
-					Through <a class="text-link underline underline-offset-4" href={socials.ahoiweb}>Ahoi Web</a> I
-					work directly with small businesses and freelancers. In my spare time I build side projects like
-					a multiplayer card table and keep reading about Bitcoin and money.
+					Through <a class="link-underline text-fg" href={socials.ahoiweb}>Ahoi Web</a> I work directly with
+					small businesses and freelancers. In my spare time I build side projects like a multiplayer card
+					table and keep reading about Bitcoin and money.
 				</p>
 			</div>
-			<CTA />
-		</div>
-	</section>
 
-	<section id="projects" class="flex flex-col">
-		<h2 class="text-4xl font-medium">_projects</h2>
-		<p class="comment mt-2">// what I'm building and running right now</p>
-		<div id="projects-list" class="mt-12 flex w-full flex-col justify-between">
-			{projects.map((project, i) => <ProjectCard {...project} reverse={i % 2 === 1} />)}
-		</div>
-
-		<div class="mt-16 border-t border-line pt-12">
-			<h3 class="text-xl font-bold">_more-on-github</h3>
-			<p class="comment mt-1">// smaller tools, still open source</p>
-			<ul class="mt-6 grid gap-6 md:grid-cols-2">
+			<div class="space-y-10">
 				{
-					smallProjects.map((item) => (
-						<li class="rounded-md border border-line p-5 transition-colors hover:border-violet">
-							<a href={item.href} class="group block" rel="noopener">
-								<span class="flex items-center justify-between gap-4 font-bold">
-									{item.title}
-									<Icon name="akar-icons:arrow-up-right" class="h-4 w-4 text-muted group-hover:text-ink" />
-								</span>
-								<span class="comment mt-1 block text-sm">// {item.stack}</span>
-								<span class="mt-2 block text-sm leading-relaxed">{item.description}</span>
-							</a>
-						</li>
+					stack.map((group) => (
+						<div>
+							<p class="label">{group.group}</p>
+							<ul class="mt-4 flex flex-wrap gap-2">
+								{group.items.map((item) => (
+									<li class="rounded-full border border-line bg-ink-2 px-3.5 py-1.5 text-sm text-fg-2">{item}</li>
+								))}
+							</ul>
+						</div>
 					))
 				}
-			</ul>
+			</div>
 		</div>
-		<CTA center />
 	</section>
 
-	<section id="blog" class="flex flex-col items-center justify-center">
-		<h2 class="text-4xl font-medium">_blog</h2>
-		<p class="comment mt-2 text-center">// notes from the workbench</p>
-
-		<BlogPostList limit={3} />
-
-		<a href="/blog/" class="btn-primary mt-12">See all blog posts</a>
+	<!-- writing -->
+	<section id="writing" class="container-x mt-32 sm:mt-44">
+		<SectionHeading index="03" label="Writing">
+			Notes from <span class="serif-accent">the workbench.</span>
+		</SectionHeading>
+		<div class="mt-16">
+			<PostList posts={latestPosts} />
+		</div>
+		<a href="/blog/" class="btn-ghost mt-10">
+			All posts
+			<Icon name="akar-icons:arrow-right" class="h-4 w-4" />
+		</a>
 	</section>
 
-	<ContactForm />
+	<!-- contact -->
+	<section id="contact" class="container-x mt-32 sm:mt-44">
+		<SectionHeading index="04" label="Contact">
+			Have a project in mind? <span class="serif-accent">Let's talk.</span>
+		</SectionHeading>
+		<div class="mt-16 grid gap-16 lg:grid-cols-[1fr_1.4fr]">
+			<div class="space-y-6 text-lg leading-relaxed text-fg-2">
+				<p>
+					A new website, a relaunch, a tool your team needs, or a question about an existing setup. Tell
+					me what you're working on and I'll get back to you personally.
+				</p>
+				<p class="text-base">
+					Client projects run through{" "}
+					<a class="link-underline text-fg" href={socials.ahoiweb}>Ahoi Web</a>.
+				</p>
+			</div>
+			<ContactForm />
+		</div>
+	</section>
 </BaseLayout>

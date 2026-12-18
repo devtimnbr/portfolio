@@ -1,0 +1,22 @@
+---
+// Live clock for Greifswald. Server render shows a placeholder until the script runs.
+---
+
+<span data-local-time class="tabular-nums">--:--</span>
+
+<script>
+	function tick() {
+		const time = new Intl.DateTimeFormat('en-GB', {
+			hour: '2-digit',
+			minute: '2-digit',
+			timeZone: 'Europe/Berlin',
+		}).format(new Date())
+		document.querySelectorAll('[data-local-time]').forEach((el) => (el.textContent = time))
+	}
+	let timer: ReturnType<typeof setInterval> | undefined
+	document.addEventListener('astro:page-load', () => {
+		tick()
+		clearInterval(timer)
+		timer = setInterval(tick, 15_000)
+	})
+</script>

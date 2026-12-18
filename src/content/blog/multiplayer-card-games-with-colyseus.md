@@ -5,7 +5,7 @@ author: 'Tim Neubauer'
 date: '2026-12-18'
 block: 980652
 img: '/blog/multiplayer-card-games-with-colyseus.webp'
-imgAlt: 'Three playing cards next to the title "Twelve card games, one honest server"'
+imgAlt: 'Title graphic: "Twelve card games, one honest server."'
 tags: ['typescript', 'colyseus', 'multiplayer', 'game-dev']
 draft: false
 ---

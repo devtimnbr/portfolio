@@ -1,54 +1,51 @@
 @import 'tailwindcss';
 
 @theme {
-	--font-fira: 'Fira Code Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
-	--font-mono: var(--font-fira);
+	--font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
 
-	--color-night: #232339;
-	--color-night-deep: #1e1e30;
-	--color-panel: #222233;
-	--color-line: #1e2d3d;
-	--color-ink: #e5e9f0;
-	--color-muted: #7790a8;
-	--color-violet: #a478e8;
-	--color-indigo: #516cf7;
-	--color-keyword: #4d5bce;
-	--color-variable: #43d9ad;
-	--color-string: #e99287;
-	--color-link: #95aafb;
-	--color-badge: #2a337e;
+	--color-ink: #0c0d10;
+	--color-ink-2: #121318;
+	--color-ink-3: #191a20;
+	--color-line: #23242b;
+	--color-line-strong: #34353e;
+	--color-fg: #ececf1;
+	--color-fg-2: #b4b6c0;
+	--color-muted: #80838f;
+	--color-accent: #ff7a4d;
+	--color-accent-soft: #ffb08f;
+
+	--ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
 	html {
-		font-family: var(--font-fira);
-		color: var(--color-ink);
-		background-color: var(--color-night);
-		scroll-padding-top: 8rem;
+		font-family: var(--font-sans);
+		color: var(--color-fg);
+		background-color: var(--color-ink);
+		scroll-padding-top: 6rem;
 		scroll-behavior: smooth;
 		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		html {
 			scroll-behavior: auto;
 		}
+
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			transition-duration: 0.01ms !important;
+		}
 	}
 
-	h1 {
-		@apply text-4xl sm:text-6xl;
-	}
-
-	h2 {
-		@apply text-3xl font-medium sm:text-5xl;
-	}
-
-	h3 {
-		@apply text-2xl font-medium sm:text-4xl;
-	}
-
-	a:hover {
-		color: var(--color-ink);
+	body {
+		min-height: 100dvh;
 	}
 
 	button:not(:disabled),
@@ -57,17 +54,14 @@
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--color-violet);
+		outline: 2px solid var(--color-accent);
 		outline-offset: 3px;
+		border-radius: 4px;
 	}
 
 	::selection {
-		background-color: color-mix(in oklab, var(--color-violet) 45%, transparent);
-	}
-
-	input,
-	textarea {
-		@apply outline-pink-500;
+		background-color: var(--color-accent);
+		color: var(--color-ink);
 	}
 
 	input::placeholder,
@@ -76,127 +70,183 @@
 	}
 }
 
+@utility container-x {
+	margin-inline: auto;
+	width: 100%;
+	max-width: 84rem;
+	padding-inline: 1.25rem;
+
+	@variant sm {
+		padding-inline: 2rem;
+	}
+
+	@variant lg {
+		padding-inline: 3rem;
+	}
+}
+
+@utility label {
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	line-height: var(--text-xs--line-height);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+@utility display {
+	font-weight: 500;
+	letter-spacing: -0.045em;
+	line-height: 0.95;
+	text-wrap: balance;
+}
+
+@utility serif-accent {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-style: italic;
+	letter-spacing: -0.01em;
+	color: var(--color-accent);
+}
+
 @layer components {
-	main > section {
-		margin: 8rem 0;
-	}
-
-	@media (min-width: 668px) {
-		main > section {
-			margin: 12rem 0;
-		}
-	}
-
-	main > section:last-of-type {
-		margin-top: 12rem;
-		margin-bottom: 0;
-	}
-
-	.subheading {
-		@apply text-3xl;
-	}
-
-	.text-gradient {
-		background: linear-gradient(90deg, var(--color-violet) 0%, var(--color-indigo) 100%);
-		-webkit-background-clip: text;
-		background-clip: text;
-		-webkit-text-fill-color: transparent;
-	}
-
-	.comment {
-		color: var(--color-muted);
-		font-weight: 400;
-	}
-
-	.icon svg {
-		width: 1rem;
-		height: 1rem;
-	}
-
-	.showcase {
-		max-width: calc(4 * 4rem + 3 * 4rem);
-	}
-
-	.showcase svg {
-		width: 4rem;
-		height: 4rem;
+	.btn-primary,
+	.btn-ghost {
+		@apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-all duration-300 ease-out-quint;
 	}
 
 	.btn-primary {
-		@apply inline-block rounded-xs bg-linear-to-r from-violet to-indigo px-6 py-2 text-white transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-70 motion-reduce:transition-none motion-reduce:hover:scale-100;
+		@apply bg-accent text-ink hover:-translate-y-0.5 hover:bg-accent-soft disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60;
 	}
 
 	.btn-ghost {
-		@apply inline-block rounded-xs border border-violet px-6 py-2 text-ink transition-colors hover:bg-violet/10;
+		@apply border border-line-strong text-fg hover:border-fg-2 hover:bg-ink-3;
 	}
 
-	.active {
-		color: var(--color-ink);
+	.link-underline {
+		@apply underline decoration-line-strong decoration-1 underline-offset-[5px] transition-colors hover:decoration-accent;
 	}
 
-	/* blog article body */
-	.blog p {
-		margin-block: 1rem;
-		line-height: 1.75;
+	.grain {
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+		z-index: 60;
+		opacity: 0.045;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 	}
 
-	.blog h1 {
-		@apply text-3xl font-bold sm:text-4xl;
+	.reveal {
+		animation: reveal 0.9s var(--ease-out-quint) both;
 	}
 
-	.blog h2 {
-		@apply mt-14 mb-0 text-2xl font-bold sm:text-3xl;
+	@keyframes reveal {
+		from {
+			opacity: 0;
+			transform: translateY(14px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
 	}
 
-	.blog h3 {
-		@apply mt-10 mb-0 text-xl font-bold;
+	/* ---------- article prose ---------- */
+	.prose-tn {
+		@apply text-[1.0625rem] leading-[1.8] text-fg-2;
 	}
 
-	.blog ul,
-	.blog .content ol {
-		@apply my-4 space-y-2 pl-6;
+	.prose-tn > * + * {
+		margin-top: 1.25em;
 	}
 
-	.blog ul {
+	.prose-tn h2 {
+		@apply mt-16 scroll-mt-28 text-2xl font-medium tracking-[-0.02em] text-fg sm:text-3xl;
+	}
+
+	.prose-tn h3 {
+		@apply mt-10 scroll-mt-28 text-xl font-medium tracking-[-0.01em] text-fg;
+	}
+
+	.prose-tn h2 + *,
+	.prose-tn h3 + * {
+		margin-top: 0.75em;
+	}
+
+	.prose-tn strong {
+		@apply font-semibold text-fg;
+	}
+
+	.prose-tn a {
+		@apply text-fg underline decoration-accent/60 decoration-1 underline-offset-4 transition-colors hover:decoration-accent;
+	}
+
+	.prose-tn ul,
+	.prose-tn ol {
+		@apply space-y-2 pl-6;
+	}
+
+	.prose-tn ul {
 		list-style: disc;
 	}
 
-	.blog ol {
+	.prose-tn ol {
 		list-style: decimal;
 	}
 
-	.blog li::marker {
-		color: var(--color-muted);
+	.prose-tn li::marker {
+		color: var(--color-accent);
 	}
 
-	.blog .content a {
-		@apply text-link underline underline-offset-4;
+	.prose-tn blockquote {
+		@apply border-l-2 border-accent pl-5 font-serif text-2xl leading-snug text-fg italic;
 	}
 
-	.blog blockquote {
-		@apply my-6 border-l-2 border-violet pl-4 text-ink/80 italic;
+	.prose-tn hr {
+		@apply my-12 border-line;
 	}
 
-	.blog pre {
-		background-color: var(--color-night-deep) !important;
-		@apply my-6 overflow-x-auto rounded-md px-6 py-8 text-sm leading-relaxed;
+	.prose-tn img {
+		@apply rounded-xl border border-line;
 	}
 
-	.blog :not(pre) > code {
-		background-color: var(--color-night-deep);
-		@apply rounded-xs px-1 py-0.5 text-[0.9em] text-[#d2a8ff];
+	.prose-tn pre {
+		@apply overflow-x-auto rounded-xl border border-line px-5 py-5 font-mono text-[0.85rem] leading-relaxed;
+		background-color: var(--color-ink-2) !important;
 	}
 
-	.blog table {
-		@apply my-6 w-full border-collapse text-sm;
+	.prose-tn :not(pre) > code {
+		@apply rounded-md border border-line bg-ink-2 px-1.5 py-0.5 font-mono text-[0.85em] text-accent-soft;
 	}
 
-	.blog th,
-	.blog td {
-		@apply border border-line px-3 py-2 text-left;
+	.prose-tn table {
+		@apply w-full border-collapse text-sm;
+	}
+
+	.prose-tn th,
+	.prose-tn td {
+		@apply border-b border-line px-3 py-2 text-left;
+	}
+
+	.prose-tn th {
+		@apply font-medium text-fg;
+	}
+
+	.code-wrap {
+		position: relative;
 	}
 
 	.copy-code {
-		@apply absolute top-0 right-0 rounded-xs bg-indigo-800 px-2 py-1 text-xs hover:bg-indigo-900;
+		@apply absolute top-3 right-3 rounded-md border border-line-strong bg-ink-3 px-2 py-1 font-mono text-[0.7rem] text-fg-2 opacity-0 transition-opacity hover:text-fg focus-visible:opacity-100;
+	}
+
+	.code-wrap:hover .copy-code {
+		opacity: 1;
+	}
+
+	@media (hover: none) {
+		.copy-code {
+			opacity: 1;
+		}
 	}
 }

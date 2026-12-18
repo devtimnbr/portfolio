@@ -10,6 +10,9 @@ export default defineConfig({
 	trailingSlash: 'ignore',
 	devToolbar: { enabled: false },
 	integrations: [icon(), sitemap()],
+	markdown: {
+		shikiConfig: { theme: 'vesper' },
+	},
 	vite: {
 		plugins: [tailwindcss()],
 	},

@@ -1,7 +1,14 @@
+import type { ImageMetadata } from 'astro'
+import ahoiweb from '../assets/projects/ahoiweb.webp'
+import filz from '../assets/projects/filz.webp'
+import coinfeedpro from '../assets/projects/coinfeedpro.webp'
+import bitcoinIsComplex from '../assets/projects/bitcoin-is-complex.webp'
+
 export interface Project {
 	title: string
-	label?: string
-	img: string
+	label: string
+	year: string
+	img: ImageMetadata
 	imgAlt: string
 	stack: string[]
 	description: string
@@ -11,8 +18,9 @@ export interface Project {
 export const projects: Project[] = [
 	{
 		title: 'Ahoi Web',
-		label: 'my studio',
-		img: '/projects/ahoiweb.webp',
+		label: 'My studio',
+		year: '2026',
+		img: ahoiweb,
 		imgAlt: 'Ahoi Web homepage with the headline "Ihre Website. Klar geplant." next to a lighthouse illustration',
 		stack: ['Astro 7', 'Tailwind CSS 4', 'Svelte', 'Cloudflare Workers'],
 		description:
@@ -21,27 +29,31 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'Filz',
-		label: 'side project',
-		img: '/projects/filz.webp',
+		label: 'Side project',
+		year: '2026',
+		img: filz,
 		imgAlt: 'Filz game library with the banner "Dein Tisch wartet." and tiles for Schwimmen, Mau Mau, Arschloch and Merkduell',
-		stack: ['Svelte 5', 'Three.js', 'Colyseus', 'Node.js', 'TypeScript'],
+		stack: ['Svelte 5', 'Three.js', 'Colyseus', 'Node.js'],
 		description:
 			'A card table in the browser with twelve games, from Mau Mau and Schwimmen to Doppelkopf. Share a link or a table code and your friends sit down: no app, no account. A Colyseus server checks every move and keeps all seats in sync in real time, and bots fill empty seats if the table wants them. The table renders in WebGL and can be played entirely with the keyboard.',
-		links: ['https://filz.ahoiweb.de'],
+		links: ['https://filz.ahoiweb.de', '/blog/multiplayer-card-games-with-colyseus/'],
 	},
 	{
 		title: 'COINFEEDPRO',
-		label: 'side project, rebuilt',
-		img: '/projects/coinfeedpro.webp',
+		label: 'Side project, rebuilt',
+		year: '2023 / 2026',
+		img: coinfeedpro,
 		imgAlt: 'COINFEEDPRO "Hot in crypto right now" feed with vote buttons, news sentiment and the most mentioned coins',
-		stack: ['Astro', 'Cloudflare Workers', 'Cloudflare D1', 'TypeScript'],
+		stack: ['Astro', 'Cloudflare Workers', 'D1', 'TypeScript'],
 		description:
 			'It started as my CS50 final project in Python and Flask. I rebuilt it on Astro and Cloudflare: every ten minutes a cron job pulls 13 crypto news feeds, merges duplicate stories and ranks them by votes and freshness. Voting works without an account and is protected by signed cookies, rate limits and CSRF checks. When a feed fails, the site keeps running and retries it with backoff; a status page shows every source live.',
 		links: ['https://coinfeedpro.com'],
 	},
 	{
 		title: 'Bitcoin Is Complex',
-		img: '/projects/bitcoin-is-complex.webp',
+		label: 'Essay',
+		year: '2023',
+		img: bitcoinIsComplex,
 		imgAlt: 'Bitcoin Is Complex landing page with a large circular artwork next to the introduction',
 		stack: ['HTML', 'CSS', 'JavaScript'],
 		description:
@@ -54,7 +66,7 @@ export const projects: Project[] = [
 export const smallProjects = [
 	{
 		title: 'siom',
-		description: 'Sharp-based microservice that resizes images on the fly and converts them to WebP.',
+		description: 'Microservice that resizes images on the fly and converts them to WebP.',
 		stack: 'Node.js, Sharp, Docker',
 		href: 'https://github.com/devtimnbr/siom',
 	},
@@ -76,4 +88,10 @@ export const smallProjects = [
 		stack: 'TypeScript, CCXT, Docker',
 		href: 'https://github.com/devtimnbr/crypto-dca-bot',
 	},
+]
+
+export const stack = [
+	{ group: 'Frontend', items: ['TypeScript', 'React', 'Next.js', 'Svelte', 'Astro', 'Tailwind CSS'] },
+	{ group: 'Backend', items: ['Node.js', 'PHP', 'Go', 'PostgreSQL', 'WordPress'] },
+	{ group: 'Platform', items: ['Cloudflare', 'Docker', 'Nix', 'Linux'] },
 ]

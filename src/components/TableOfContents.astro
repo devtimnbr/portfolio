@@ -4,22 +4,22 @@ import type { MarkdownHeading } from 'astro'
 interface Props {
 	headings: MarkdownHeading[]
 }
-
-// Only top-level sections (h2) to keep the list short.
 const items = Astro.props.headings.filter((heading) => heading.depth === 2)
 ---
 
 {
 	items.length > 1 && (
-		<nav aria-labelledby="toc-title" class="mt-2 rounded-md border border-line bg-night-deep/50 p-6">
-			<p id="toc-title" class="m-0! text-sm font-bold tracking-widest text-muted uppercase">
-				Table of contents
+		<nav aria-labelledby="toc-title" class="text-sm">
+			<p id="toc-title" class="label">
+				On this page
 			</p>
-			<ol class="mt-3 list-none space-y-1 pl-0 text-sm">
-				{items.map((heading, i) => (
-					<li class="flex gap-2">
-						<span class="text-muted">{String(i + 1).padStart(2, '0')}</span>
-						<a class="underline-offset-4 hover:underline" href={`#${heading.slug}`}>
+			<ol class="mt-4 space-y-2.5 border-l border-line">
+				{items.map((heading) => (
+					<li>
+						<a
+							href={`#${heading.slug}`}
+							data-toc={heading.slug}
+							class="-ml-px block border-l border-transparent pl-4 leading-snug text-muted transition-colors hover:text-fg data-[active]:border-accent data-[active]:text-fg">
 							{heading.text}
 						</a>
 					</li>

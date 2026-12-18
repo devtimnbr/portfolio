@@ -1,64 +1,36 @@
 ---
 import { socials } from '../constants/socials'
 
-const inputClass = 'mt-2 w-full rounded-xs border border-violet bg-night px-4 py-2'
+const field =
+	'mt-2 w-full rounded-xl border border-line bg-ink-2 px-4 py-3 text-fg transition-colors outline-none hover:border-line-strong focus:border-accent'
 ---
 
-<section
-	id="contact"
-	class="mx-auto mt-8 flex max-w-6xl flex-col items-center border border-line bg-panel bg-cover px-8 py-16 md:flex-row md:space-x-12"
-	style="background-image: url('/image.svg');">
-	<div class="text-left md:flex-1">
-		<h2>Drop me a line.<br />I would like to hear from you.</h2>
-		<p class="comment mt-6">
-			// a project, a question or just a hello. I usually reply within two working days.
+<form id="contact-form" class="w-full" method="post" action={import.meta.env.PUBLIC_MAILER_API}>
+	<div class="grid gap-5 sm:grid-cols-2">
+		<label class="block">
+			<span class="label">Name</span>
+			<input name="name" type="text" autocomplete="name" placeholder="Your name" class={field} required />
+		</label>
+		<label class="block">
+			<span class="label">Email</span>
+			<input name="email" type="email" autocomplete="email" placeholder="you@company.com" class={field} required />
+		</label>
+	</div>
+	<label class="mt-5 block">
+		<span class="label">Message</span>
+		<textarea name="message" placeholder="What are you working on?" class={field} rows="6" required></textarea>
+	</label>
+	<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+		<button id="submit-form" type="submit" class="btn-primary">
+			<span data-idle>Send message</span>
+			<span data-busy class="hidden">Sending…</span>
+		</button>
+		<p class="text-sm text-muted">
+			or email <a class="link-underline text-fg" href={`mailto:${socials.email}`}>{socials.email}</a>
 		</p>
 	</div>
-	<form
-		id="contact-form"
-		class="mt-12 flex w-full flex-col items-start md:flex-1"
-		method="post"
-		action={import.meta.env.PUBLIC_MAILER_API}>
-		<h3 class="font-medium">_get-in-touch()</h3>
-		<label for="name" class="mt-6">Name</label>
-		<input id="name" name="name" type="text" autocomplete="name" placeholder="Name" class={inputClass} required />
-		<label for="email" class="mt-4">Email</label>
-		<input
-			id="email"
-			name="email"
-			type="email"
-			autocomplete="email"
-			placeholder="Email"
-			class={inputClass}
-			required
-		/>
-		<label for="message" class="mt-4">Message</label>
-		<textarea id="message" name="message" placeholder="Message" class={inputClass} rows="5" required></textarea>
-		<button id="submit-form" type="submit" class="btn-primary mt-8">
-			<span id="loader" class="hidden items-center">
-				<svg
-					class="mr-3 h-5 w-5 animate-spin text-white"
-					xmlns="http://www.w3.org/2000/svg"
-					fill="none"
-					viewBox="0 0 24 24"
-					aria-hidden="true">
-					<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-					<path
-						class="opacity-75"
-						fill="currentColor"
-						d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-					></path>
-				</svg>
-				Sending ...
-			</span>
-			<span id="sender">Send Message</span>
-		</button>
-		<p id="form-status" class="mt-4 min-h-6 text-sm" role="status" aria-live="polite"></p>
-		<p class="comment text-sm">
-			// or write directly to <a class="underline" href={`mailto:${socials.email}`}>{socials.email}</a>
-		</p>
-	</form>
-</section>
+	<p id="form-status" class="mt-4 min-h-6 text-sm" role="status" aria-live="polite"></p>
+</form>
 
 <script>
 	function setupContactForm() {
@@ -67,15 +39,14 @@ const inputClass = 'mt-2 w-full rounded-xs border border-violet bg-night px-4 py
 		form.dataset.ready = 'true'
 
 		const button = form.querySelector<HTMLButtonElement>('#submit-form')!
-		const sender = form.querySelector('#sender')!
-		const loader = form.querySelector('#loader')!
+		const idle = button.querySelector('[data-idle]')!
+		const busy = button.querySelector('[data-busy]')!
 		const status = form.querySelector<HTMLElement>('#form-status')!
 
-		const setBusy = (busy: boolean) => {
-			button.disabled = busy
-			sender.classList.toggle('hidden', busy)
-			loader.classList.toggle('hidden', !busy)
-			loader.classList.toggle('flex', busy)
+		const setBusy = (on: boolean) => {
+			button.disabled = on
+			idle.classList.toggle('hidden', on)
+			busy.classList.toggle('hidden', !on)
 		}
 
 		form.addEventListener('submit', async (event) => {
@@ -89,10 +60,10 @@ const inputClass = 'mt-2 w-full rounded-xs border border-violet bg-night px-4 py
 				if (!response.ok) throw new Error(`HTTP ${response.status}`)
 				form.reset()
 				status.textContent = 'Thanks! Your message is on its way.'
-				status.classList.add('text-variable')
+				status.classList.add('text-fg')
 			} catch {
 				status.textContent = 'Something went wrong. Please try again or send me an email.'
-				status.classList.add('text-string')
+				status.classList.add('text-accent')
 			} finally {
 				setBusy(false)
 			}

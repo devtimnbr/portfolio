@@ -1,10 +1,12 @@
 ---
+import '@fontsource-variable/geist'
+import '@fontsource-variable/geist-mono'
+import '@fontsource/instrument-serif/latin-400-italic.css'
 import '../styles.css'
-import '@fontsource-variable/fira-code'
-import { Icon } from 'astro-icon/components'
 import { ClientRouter } from 'astro:transitions'
-import Navbar from '../components/Navbar.astro'
-import { site, socials } from '../constants/socials'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { site } from '../constants/socials'
 
 interface Props {
 	title?: string
@@ -38,18 +40,17 @@ const ogImage = new URL(image, Astro.site)
 		<meta name="author" content={site.name} />
 		<link rel="canonical" href={canonical} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
-		<link rel="alternate" type="application/rss+xml" title={`${site.name} | Blog`} href="/rss.xml" />
+		<link rel="alternate" type="application/rss+xml" title={`${site.name} | Writing`} href="/rss.xml" />
 
-		<!-- favicons -->
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
 		<link rel="manifest" href="/favicons/site.webmanifest" />
-		<meta name="theme-color" content="#232339" />
+		<meta name="theme-color" content="#0c0d10" />
+		<meta name="color-scheme" content="dark" />
 
-		<!-- open graph -->
 		<meta property="og:type" content={article ? 'article' : 'website'} />
-		<meta property="og:site_name" content={site.title} />
+		<meta property="og:site_name" content={site.name} />
 		<meta property="og:locale" content="en_US" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
@@ -69,40 +70,16 @@ const ogImage = new URL(image, Astro.site)
 		<meta name="twitter:creator" content="@_tndev" />
 
 		<ClientRouter />
-		<slot name="head" />
 	</head>
-	<body class="bg-night font-fira">
+	<body class="bg-ink font-sans text-fg">
 		<a
 			href="#main"
-			class="sr-only z-[60] rounded-xs bg-violet px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+			class="sr-only z-[70] rounded-full bg-accent px-4 py-2 text-sm text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
 			>Skip to content</a
 		>
-		<Navbar />
-		<main id="main" class="container mx-auto px-4 py-24 md:px-0 lg:py-40"><slot /></main>
-		<footer class="bottom-0 z-40 flex w-full border-t border-line bg-night text-muted sm:fixed">
-			<div
-				class="container mx-auto flex flex-col items-start justify-between border-x border-line px-8 sm:flex-row sm:items-center sm:border-x-0 sm:px-0">
-				<div class="flex sm:border-x sm:border-line">
-					<p class="flex items-center pt-2 sm:px-8 sm:py-4">
-						find me at:
-						<a href={socials.x} class="icon ml-2" aria-label="X (Twitter)"
-							><Icon name="akar-icons:x-fill" /></a
-						>
-						<a href={socials.github} class="icon ml-2" aria-label="GitHub"
-							><Icon name="akar-icons:github-fill" /></a
-						>
-						<a href="/rss.xml" class="icon ml-2" aria-label="RSS feed"><Icon name="akar-icons:rss" /></a>
-					</p>
-				</div>
-				<p>
-					<a
-						class="flex items-center py-2 sm:border-r sm:border-line sm:px-8 sm:py-4"
-						href={`mailto:${socials.email}`}>
-						{socials.email}
-						<Icon name="clarity:email-solid" class="ml-2 h-4 w-4" />
-					</a>
-				</p>
-			</div>
-		</footer>
+		<div class="grain" aria-hidden="true"></div>
+		<Header />
+		<main id="main"><slot /></main>
+		<Footer />
 	</body>
 </html>

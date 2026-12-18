@@ -1,55 +1,76 @@
 ---
+import { Image } from 'astro:assets'
 import { Icon } from 'astro-icon/components'
 import type { Project } from '../data/projects'
 
-type Props = Project & { reverse?: boolean }
+type Props = Project & { index: number; featured?: boolean }
 
-const { links, img, imgAlt, title, stack, description, label, reverse } = Astro.props
+const { links, img, title, stack, description, label, year, index, featured } = Astro.props
 
-const linkMeta = (href: string) =>
-	href.startsWith('https://github.com')
-		? { icon: 'akar-icons:github-fill', text: 'Source on GitHub' }
-		: { icon: 'akar-icons:link-chain', text: new URL(href).hostname.replace(/^www\./, '') }
+const linkMeta = (href: string) => {
+	if (href.startsWith('/')) return { icon: 'akar-icons:book', text: 'Read the write-up' }
+	if (href.startsWith('https://github.com')) return { icon: 'akar-icons:github-fill', text: 'Source' }
+	return { icon: 'akar-icons:arrow-up-right', text: new URL(href).hostname.replace(/^www\./, '') }
+}
+const primary = links[0]
 ---
 
-<article
-	class:list={[
-		'flex w-full flex-col items-center border-y border-line py-16 first:border-t-0 first:pt-0 last:border-b-0 last:pb-0 md:gap-x-16',
-		reverse ? 'md:flex-row-reverse' : 'md:flex-row',
-	]}>
-	<div class="w-full flex-1 lg:flex-2">
-		<img
+<article class:list={['group flex flex-col', featured && 'lg:col-span-2']}>
+	<a
+		href={primary}
+		class="relative block overflow-hidden rounded-2xl border border-line bg-ink-2"
+		tabindex="-1"
+		aria-hidden="true">
+		<Image
 			src={img}
-			alt={imgAlt}
-			loading="lazy"
-			decoding="async"
-			width="1440"
-			height="900"
-			class="h-56 w-full rounded-md object-cover object-top md:h-72"
+			alt=""
+			widths={[640, 960, 1440]}
+			sizes={featured ? '(min-width: 1024px) 80rem, 100vw' : '(min-width: 1024px) 40rem, 100vw'}
+			class:list={[
+				'w-full object-cover object-top transition-transform duration-700 ease-out-quint group-hover:scale-[1.03]',
+				featured ? 'aspect-[16/9] lg:aspect-[21/9]' : 'aspect-[16/10]',
+			]}
 		/>
-	</div>
+		<span
+			class="absolute top-4 right-4 grid h-10 w-10 place-items-center rounded-full bg-fg text-ink opacity-0 transition-all duration-500 ease-out-quint group-hover:opacity-100 group-hover:rotate-0 -rotate-45">
+			<Icon name="akar-icons:arrow-up-right" class="h-4 w-4" />
+		</span>
+	</a>
 
-	<div class="m-0 w-full flex-1 lg:flex-3">
-		{label && <p class="mt-6 text-xs tracking-widest text-variable uppercase md:mt-0">{label}</p>}
-		<h3 class:list={['text-xl font-bold tracking-wide', label ? 'mt-1' : 'mt-6 md:mt-0']}>{title}</h3>
-		<p class="comment mt-1">// {stack.join(', ')}</p>
-		<p class="mt-3 leading-relaxed">{description}</p>
-		{
-			links.length > 0 && (
-				<div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-					{links.map((href) => {
+	<div class:list={['mt-6 grid gap-x-10 gap-y-4', featured && 'lg:grid-cols-[1fr_1.4fr]']}>
+		<div>
+			<p class="label flex gap-3">
+				<span class="text-accent">{String(index + 1).padStart(2, '0')}</span>
+				<span>{label}</span>
+				<span aria-hidden="true">·</span>
+				<span>{year}</span>
+			</p>
+			<h3 class="mt-3 text-2xl font-medium tracking-[-0.03em] sm:text-3xl">
+				<a href={primary} class="transition-colors hover:text-accent">{title}</a>
+			</h3>
+			<ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
+				{
+					stack.map((item) => (
+						<li class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-fg-2">{item}</li>
+					))
+				}
+			</ul>
+		</div>
+		<div>
+			<p class="leading-relaxed text-fg-2">{description}</p>
+			<div class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+				{
+					links.map((href) => {
 						const meta = linkMeta(href)
 						return (
-							<a href={href} class="flex items-center text-sm text-link" rel="noopener">
-								<span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-badge">
-									<Icon name={meta.icon} class="h-4 w-4" />
-								</span>
-								<span class="ml-3">{meta.text}</span>
+							<a href={href} class="flex items-center gap-2 text-sm text-fg transition-colors hover:text-accent" rel="noopener">
+								<Icon name={meta.icon} class="h-4 w-4" aria-hidden="true" />
+								<span class="link-underline">{meta.text}</span>
 							</a>
 						)
-					})}
-				</div>
-			)
-		}
+					})
+				}
+			</div>
+		</div>
 	</div>
 </article>

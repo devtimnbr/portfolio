@@ -1,19 +1,43 @@
 ---
-import BlogPostList from '../../components/BlogPostList.astro'
-import ContactForm from '../../components/ContactForm.astro'
+import { Icon } from 'astro-icon/components'
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import PostList from '../../components/PostList.astro'
+import ContactCTA from '../../components/ContactCTA.astro'
+import { getPosts } from '../../lib/blog'
 import { site } from '../../constants/socials'
+
+const posts = await getPosts()
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))]
 ---
 
 <BaseLayout
-	title={`Blog | ${site.name}`}
+	title={`Writing | ${site.name}`}
 	description="Notes on building for the web: Astro, Cloudflare, real-time apps, self-hosting and the occasional Bitcoin essay.">
-	<section class="mt-0! flex flex-col items-center">
-		<h1 class="text-center">_blog</h1>
-		<p class="comment mt-4 text-center">
-			// notes from the workbench. <a href="/rss.xml" class="underline">subscribe via RSS</a>
-		</p>
-		<BlogPostList />
+	<section class="container-x pt-32 sm:pt-40">
+		<p class="label">Writing · {posts.length} posts</p>
+		<h1 class="display reveal mt-8 max-w-5xl text-[clamp(2.9rem,8vw,7rem)]">
+			Notes from <span class="serif-accent">the workbench.</span>
+		</h1>
+		<div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+			<p class="max-w-xl text-lg leading-relaxed text-fg-2">
+				What I learn while building things: Astro, Cloudflare, real-time apps, self-hosting and the
+				occasional essay about Bitcoin and money.
+			</p>
+			<a href="/rss.xml" class="btn-ghost">
+				<Icon name="akar-icons:rss" class="h-4 w-4" /> RSS feed
+			</a>
+		</div>
+
+		<div class="mt-20 space-y-16">
+			{
+				years.map((year) => (
+					<div class="grid gap-6 lg:grid-cols-[8rem_1fr]">
+						<h2 class="font-mono text-sm text-accent lg:pt-7">{year}</h2>
+						<PostList posts={posts.filter((p) => p.data.date.getUTCFullYear() === year)} />
+					</div>
+				))
+			}
+		</div>
 	</section>
-	<ContactForm />
+	<ContactCTA />
 </BaseLayout>

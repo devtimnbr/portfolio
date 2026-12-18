@@ -1,0 +1,79 @@
+---
+const links = [
+	{ id: 'work', label: 'Work' },
+	{ id: 'about', label: 'About' },
+	{ id: 'writing', label: 'Writing' },
+]
+const isHome = Astro.url.pathname === '/'
+const isWriting = Astro.url.pathname.startsWith('/blog')
+const hrefFor = (id: string) => (id === 'writing' ? '/blog/' : isHome ? `#${id}` : `/#${id}`)
+const contactHref = isHome ? '#contact' : '/#contact'
+---
+
+<header class="fixed inset-x-0 top-0 z-50">
+	<div
+		class="border-b border-transparent bg-ink/70 backdrop-blur-xl transition-colors duration-300 data-[scrolled]:border-line"
+		id="header-bar">
+		<div class="container-x flex h-16 items-center justify-between gap-6">
+			<a href="/" class="group flex items-center gap-3" aria-label="Tim Neubauer, home">
+				<span
+					class="grid h-8 w-8 place-items-center rounded-full bg-fg font-mono text-[0.8rem] font-semibold text-ink transition-colors group-hover:bg-accent"
+					>tn</span
+				>
+				<span class="hidden text-sm font-medium tracking-tight sm:inline">Tim Neubauer</span>
+			</a>
+
+			<nav aria-label="Main" class="flex items-center gap-1 sm:gap-2">
+				<ul class="flex items-center">
+					{
+						links.map((link) => (
+							<li>
+								<a
+									href={hrefFor(link.id)}
+									data-section={link.id}
+									aria-current={isWriting && link.id === 'writing' ? 'page' : undefined}
+									class="rounded-full px-2.5 py-2 text-sm text-fg-2 transition-colors hover:text-fg aria-[current]:text-fg sm:px-3.5 data-[active]:text-fg">
+									{link.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+				<a href={contactHref} class="btn-primary ml-1 hidden px-4 py-2 sm:inline-flex">
+					Contact
+				</a>
+			</nav>
+		</div>
+	</div>
+</header>
+
+<script>
+	let observer: IntersectionObserver | undefined
+
+	function setup() {
+		const bar = document.getElementById('header-bar')
+		const onScroll = () => bar?.toggleAttribute('data-scrolled', window.scrollY > 8)
+		onScroll()
+		window.addEventListener('scroll', onScroll, { passive: true })
+
+		observer?.disconnect()
+		document.querySelectorAll('[data-section]').forEach((el) => el.removeAttribute('data-active'))
+		if (location.pathname !== '/') return
+
+		observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue
+					const id = entry.target.id
+					document.querySelectorAll<HTMLElement>('[data-section]').forEach((el) => {
+						el.toggleAttribute('data-active', el.dataset.section === id)
+					})
+				}
+			},
+			{ rootMargin: '-40% 0px -55% 0px' },
+		)
+		document.querySelectorAll('main section[id]').forEach((s) => observer?.observe(s))
+	}
+
+	document.addEventListener('astro:page-load', setup)
+</script>

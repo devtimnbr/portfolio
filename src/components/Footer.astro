@@ -1,0 +1,48 @@
+---
+import { Icon } from 'astro-icon/components'
+import { socials } from '../constants/socials'
+
+const links = [
+	{ href: socials.github, label: 'GitHub', icon: 'akar-icons:github-fill' },
+	{ href: socials.x, label: 'X', icon: 'akar-icons:x-fill' },
+	{ href: socials.ahoiweb, label: 'Ahoi Web', icon: 'akar-icons:link-chain' },
+	{ href: '/rss.xml', label: 'RSS', icon: 'akar-icons:rss' },
+]
+const year = new Date().getFullYear()
+---
+
+<footer class="mt-32 border-t border-line">
+	<div class="container-x py-12">
+		<div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+			<div>
+				<p class="label">Say hello</p>
+				<a
+					href={`mailto:${socials.email}`}
+					class="mt-3 inline-block text-2xl font-medium tracking-[-0.03em] transition-colors hover:text-accent sm:text-4xl"
+					>{socials.email}</a
+				>
+			</div>
+			<ul class="flex flex-wrap gap-2">
+				{
+					links.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								class="flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-fg-2 transition-colors hover:border-line-strong hover:text-fg"
+								rel="noopener">
+								<Icon name={link.icon} class="h-4 w-4" aria-hidden="true" />
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<div class="mt-12 flex flex-col gap-2 border-t border-line pt-6 font-mono text-xs text-muted sm:flex-row sm:justify-between">
+			<p>© {year} Tim Neubauer · Greifswald, Germany</p>
+			<p>
+				Built with <a class="link-underline" href="/blog/astro-4-to-7/">Astro 7</a>, hosted on Cloudflare.
+			</p>
+		</div>
+	</div>
+</footer>

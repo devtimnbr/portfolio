@@ -5,7 +5,7 @@ author: 'Tim Neubauer'
 date: '2026-12-18'
 block: 980652
 img: '/blog/astro-4-to-7.webp'
-imgAlt: 'Terminal-style graphic showing astro 4.1 changing to astro 7'
+imgAlt: 'Title graphic: "Astro 4 → Astro 7: three major versions, one red build."'
 tags: ['astro', 'tailwind', 'cloudflare']
 draft: false
 ---
@@ -122,21 +122,24 @@ export default defineConfig({
 @import 'tailwindcss';
 
 @theme {
-	--font-fira: 'Fira Code Variable', ui-monospace, monospace;
-	--color-night: #232339;
-	--color-violet: #a478e8;
-	--color-indigo: #516cf7;
+	--font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+	--color-ink: #0c0d10;
+	--color-line: #23242b;
+	--color-accent: #ff7a4d;
 }
 ```
 
-Moving the colours into `@theme` was the most useful part. The old markup was full of values like `bg-[#232339]` and `border-[#1E2D3D]`. Now they are `bg-night` and `border-line`, and the syntax colours from the hero (`text-keyword`, `text-variable`, `text-string`) are named after what they do.
+Moving the colours into `@theme` was the most useful part. The old markup was full of arbitrary values like `bg-[#232339]` and `border-[#1E2D3D]`. Every token in `@theme` becomes a utility automatically, so the markup now says `bg-ink`, `border-line` and `text-accent`, and changing a colour means changing one line.
+
+Small reusable patterns, like the mono labels above each section, are defined with the new `@utility` directive. Unlike a class in a components layer, they then work with variants such as `hover:` or `lg:`, just like built-in utilities.
 
 A few defaults changed in v4 and needed a look:
 
 - `rounded-sm` is larger than before; the old size is now called `rounded-xs`.
 - Buttons get `cursor: default`, so I added `cursor: pointer` back in the base layer.
 - `bg-gradient-to-r` is now `bg-linear-to-r`.
-- Utilities sit in a later cascade layer than base styles, so a heading utility like `text-xl` now always wins over the global `h3` size. That let me remove a few `!important` workarounds.
+- Utilities sit in a later cascade layer than base and component styles, so a utility now always wins, regardless of selector specificity. That is usually what you want, but it surprised me once: a component class that set `flex-direction` for every second card lost against `md:flex-row` on the same element.
 
 ## View Transitions Became the Client Router
 
@@ -162,10 +165,16 @@ The form also checks `response.ok` now. The old version showed "Email sent succe
 - **Sitemap and RSS.** `@astrojs/sitemap` and an `rss.xml` endpoint, both a few lines each.
 - **Alt texts and headings.** Every image has an alt text, and the section headings form a real outline instead of starting at `h3`.
 - **A dead analytics script.** The page was loading a self-hosted Umami script that has returned 404 for a while. It is gone until I set up analytics again.
-- **The hamburger is a `<button>`.** It used to be an `<li>` with a click handler, which you could not reach with the keyboard.
+- **Optimised images.** Project screenshots moved from `public/` to `src/assets/`, so Astro's `<Image>` component generates responsive sizes for them, and the new portrait uses the same component.
+
+## And Then a New Design
+
+The first plan was to keep the old look: navy background, Fira Code everywhere, the hero written as JavaScript variables. After the upgrade, it looked dated next to the new content. So the site got a new design as well: a near-black background, Geist with Geist Mono for labels, one accent colour, and a real photo instead of the cartoon avatar.
+
+Tailwind 4 made that part quick. Most of the redesign happened in the `@theme` block and in a handful of components, not in hundreds of class names.
 
 ## Was It Worth It?
 
-The site looks almost the same as before, which was the goal. Under the hood it now uses the same stack as my other projects, the build is green again, and a dependency update is back to being a normal afternoon job.
+Under the hood the site now uses the same stack as my other projects, the build is green again, and a dependency update is back to being a normal afternoon job.
 
 Next time I will not wait three major versions.

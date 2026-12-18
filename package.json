@@ -18,8 +18,9 @@
 	"dependencies": {
 		"@astrojs/rss": "^4.0.20",
 		"@astrojs/sitemap": "^3.7.8",
-		"@fontsource-variable/fira-code": "^5.3.1",
-		"@tailwindcss/typography": "^0.5.20",
+		"@fontsource-variable/geist": "^5.3.1",
+		"@fontsource-variable/geist-mono": "^5.3.1",
+		"@fontsource/instrument-serif": "^5.3.1",
 		"@tailwindcss/vite": "^4.3.5",
 		"astro": "^7.5.2",
 		"astro-icon": "^1.2.0",
@@ -28,12 +29,6 @@
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
 		"@iconify-json/akar-icons": "^1.2.7",
-		"@iconify-json/bi": "^1.2.7",
-		"@iconify-json/cib": "^1.2.3",
-		"@iconify-json/clarity": "^1.2.4",
-		"@iconify-json/logos": "^1.2.21",
-		"@iconify-json/skill-icons": "^1.2.4",
-		"@iconify-json/vscode-icons": "^1.2.107",
 		"prettier": "^3.10.3",
 		"prettier-plugin-astro": "^1.1.2",
 		"typescript": "^6.0.3"

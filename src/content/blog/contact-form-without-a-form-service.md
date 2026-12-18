@@ -5,7 +5,7 @@ author: 'Tim Neubauer'
 date: '2026-12-18'
 block: 980652
 img: '/blog/contact-form-without-a-form-service.webp'
-imgAlt: 'Diagram-style graphic: form, worker and mailbox connected by arrows'
+imgAlt: 'Title graphic: "A contact form without a form service."'
 tags: ['cloudflare', 'astro', 'email', 'security']
 draft: false
 ---

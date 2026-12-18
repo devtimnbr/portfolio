@@ -2,7 +2,7 @@
 
 Personal site of Tim Neubauer: about, projects, blog and contact form.
 
-Static [Astro 7](https://astro.build) site with Tailwind CSS 4, deployed on Cloudflare Pages.
+Static [Astro 7](https://astro.build) site with Tailwind CSS 4 (Geist, Geist Mono, Instrument Serif), deployed on Cloudflare Pages.
 
 ## Development
 
@@ -19,10 +19,10 @@ pnpm preview
 ## Structure
 
 - `src/pages/index.astro`: home page (hello, about, projects, blog teaser, contact).
-- `src/data/projects.ts`: project cards and the smaller "more on GitHub" list.
+- `src/data/projects.ts`: project cards, the smaller open-source list and the stack list. Screenshots live in `src/assets/projects/`.
 - `src/content/blog/*.md`: blog posts. Schema in `src/content.config.ts`. `draft: true` hides a post in production builds; `block` is the Bitcoin block height at publication.
 - `src/layouts/`: `BaseLayout` (meta tags, nav, footer) and `BlogPostLayout`.
-- `src/styles.css`: Tailwind 4 theme (colours, font) and global styles.
+- `src/styles.css`: Tailwind 4 theme (colours, fonts), custom utilities (`container-x`, `label`, `display`, `serif-accent`) and article prose styles.
 - `src/pages/rss.xml.ts`: RSS feed. The sitemap comes from `@astrojs/sitemap`.
 
 ## Contact form

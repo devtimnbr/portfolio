@@ -1,7 +1,8 @@
 ---
 import type { MarkdownHeading } from 'astro'
+import { Icon } from 'astro-icon/components'
 import BaseLayout from './BaseLayout.astro'
-import ContactForm from '../components/ContactForm.astro'
+import ContactCTA from '../components/ContactCTA.astro'
 import TableOfContents from '../components/TableOfContents.astro'
 import { formatDate, readingTime, type Post } from '../lib/blog'
 import { site } from '../constants/socials'
@@ -23,102 +24,150 @@ const { title, description, date, block, img, imgAlt, author, tags } = post.data
 	image={img}
 	imageAlt={imgAlt ?? title}
 	article={{ publishedTime: date, author, tags }}>
-	<article class="blog mx-auto max-w-xl lg:max-w-3xl">
-		<a href="/blog/" class="comment text-sm hover:underline">&lt;- all posts</a>
-		<h1 class="mt-6">{title}</h1>
-		<p class="comment mt-4! mb-0! text-xs">
-			// <time datetime={date.toISOString()}>{formatDate(date)}</time>
-			{
-				block && (
-					<>
-						{' '}| block{' '}
-						<a
-							class="underline"
-							href={`https://mempool.space/block/${block}`}
-							target="_blank"
-							rel="noopener"
-							title="Bitcoin block height at publication">
-							{block}
-						</a>
-					</>
-				)
-			}
-			{post.body && <> | {readingTime(post.body)} min read</>} | by {author}
-		</p>
+	<article>
+		<header class="container-x pt-32 sm:pt-40">
+			<a href="/blog/" class="label inline-flex items-center gap-2 transition-colors hover:text-fg">
+				<Icon name="akar-icons:arrow-left" class="h-3.5 w-3.5" /> All writing
+			</a>
+			<h1 class="display reveal mt-8 max-w-5xl text-[clamp(2.4rem,6vw,5rem)]">{title}</h1>
+			<p class="reveal mt-8 max-w-2xl text-lg leading-relaxed text-fg-2 [animation-delay:80ms]">{description}</p>
+			<dl class="reveal mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-5 [animation-delay:140ms]">
+				<div>
+					<dt class="label">Published</dt>
+					<dd class="mt-1 text-sm"><time datetime={date.toISOString()}>{formatDate(date)}</time></dd>
+				</div>
+				{
+					post.body && (
+						<div>
+							<dt class="label">Reading time</dt>
+							<dd class="mt-1 text-sm">{readingTime(post.body)} min</dd>
+						</div>
+					)
+				}
+				{
+					block && (
+						<div>
+							<dt class="label">Bitcoin block</dt>
+							<dd class="mt-1 text-sm">
+								<a
+									class="link-underline"
+									href={`https://mempool.space/block/${block}`}
+									target="_blank"
+									rel="noopener">
+									{block.toLocaleString('en-US')}
+								</a>
+							</dd>
+						</div>
+					)
+				}
+				<div>
+					<dt class="label">Author</dt>
+					<dd class="mt-1 text-sm">{author}</dd>
+				</div>
+			</dl>
+		</header>
 
-		<p class="mt-6 text-lg">{description}</p>
-
-		<img
-			src={img}
-			alt={imgAlt ?? ''}
-			class="mt-12 mb-12 w-full rounded-md object-cover"
-			width="1200"
-			height="630"
-		/>
-
-		<TableOfContents headings={headings} />
-
-		<div class="content">
-			<slot />
+		<div class="container-x mt-12">
+			<img
+				src={img}
+				alt={imgAlt ?? ''}
+				class="aspect-[1200/630] w-full rounded-2xl border border-line object-cover"
+				width="1200"
+				height="630"
+			/>
 		</div>
 
-		{
-			tags.length > 0 && (
-				<p class="comment mt-12 text-sm">// tags: {tags.map((tag) => `#${tag}`).join(' ')}</p>
-			)
-		}
+		<div class="container-x mt-16 grid gap-12 lg:grid-cols-[1fr_15rem] lg:gap-20">
+			<div class="prose-tn min-w-0 max-w-[44rem]" data-article>
+				<slot />
 
-		<nav class="mt-12 flex flex-col justify-between gap-6 border-t border-line pt-8 sm:flex-row" aria-label="More posts">
-			{
-				older ? (
-					<a href={`/blog/${older.id}/`} class="group sm:max-w-[45%]">
-						<span class="comment block text-sm">&lt;- older</span>
-						<span class="group-hover:underline">{older.data.title}</span>
-					</a>
-				) : (
-					<span />
-				)
-			}
-			{
-				newer && (
-					<a href={`/blog/${newer.id}/`} class="group text-right sm:max-w-[45%]">
-						<span class="comment block text-sm">newer -&gt;</span>
-						<span class="group-hover:underline">{newer.data.title}</span>
-					</a>
-				)
-			}
+				{
+					tags.length > 0 && (
+						<ul class="mt-16! flex flex-wrap gap-2 border-t border-line pt-6">
+							{tags.map((tag) => (
+								<li class="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">#{tag}</li>
+							))}
+						</ul>
+					)
+				}
+			</div>
+			<aside class="hidden lg:block">
+				<div class="sticky top-28">
+					<TableOfContents headings={headings} />
+				</div>
+			</aside>
+		</div>
+
+		<nav class="container-x mt-20" aria-label="More writing">
+			<div class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+				{
+					older ? (
+						<a href={`/blog/${older.id}/`} class="group bg-ink p-6 transition-colors hover:bg-ink-2">
+							<span class="label">Previous</span>
+							<span class="mt-2 block font-medium text-balance group-hover:text-accent">{older.data.title}</span>
+						</a>
+					) : (
+						<span class="bg-ink p-6" />
+					)
+				}
+				{
+					newer ? (
+						<a href={`/blog/${newer.id}/`} class="group bg-ink p-6 text-right transition-colors hover:bg-ink-2">
+							<span class="label">Next</span>
+							<span class="mt-2 block font-medium text-balance group-hover:text-accent">{newer.data.title}</span>
+						</a>
+					) : (
+						<span class="hidden bg-ink p-6 sm:block" />
+					)
+				}
+			</div>
 		</nav>
 	</article>
-	<ContactForm />
+	<ContactCTA />
 </BaseLayout>
 
 <script>
-	const copyLabel = 'Copy Code'
+	const copyLabel = 'Copy'
+	let tocObserver: IntersectionObserver | undefined
 
-	function initCopyCodeButtons() {
-		for (const block of document.querySelectorAll<HTMLPreElement>('.blog pre')) {
-			if (block.parentElement?.dataset.copyWrapper) continue
-
+	function initCopyButtons() {
+		for (const block of document.querySelectorAll<HTMLPreElement>('[data-article] pre')) {
+			if (block.parentElement?.classList.contains('code-wrap')) continue
 			const wrapper = document.createElement('div')
-			wrapper.style.position = 'relative'
-			wrapper.dataset.copyWrapper = 'true'
-
+			wrapper.className = 'code-wrap'
 			const button = document.createElement('button')
 			button.type = 'button'
 			button.className = 'copy-code'
 			button.textContent = copyLabel
-
 			block.setAttribute('tabindex', '0')
 			block.parentNode?.insertBefore(wrapper, block)
 			wrapper.append(block, button)
-
 			button.addEventListener('click', async () => {
 				await navigator.clipboard.writeText(block.querySelector('code')?.innerText ?? '')
-				button.textContent = 'Code Copied'
+				button.textContent = 'Copied'
 				setTimeout(() => (button.textContent = copyLabel), 1200)
 			})
 		}
 	}
 
-	document.addEventListener('astro:page-load', initCopyCodeButtons)
+	function initToc() {
+		tocObserver?.disconnect()
+		const links = document.querySelectorAll<HTMLElement>('[data-toc]')
+		if (!links.length) return
+		tocObserver = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue
+					links.forEach((l) => l.toggleAttribute('data-active', l.dataset.toc === entry.target.id))
+				}
+			},
+			{ rootMargin: '-20% 0px -70% 0px' },
+		)
+		document.querySelectorAll('[data-article] h2[id]').forEach((h) => tocObserver?.observe(h))
+	}
+
+	document.addEventListener('astro:page-load', () => {
+		initCopyButtons()
+		initToc()
+	})
 </script>

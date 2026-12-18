@@ -1,0 +1,38 @@
+---
+import { Icon } from 'astro-icon/components'
+import { formatDate, readingTime, type Post } from '../lib/blog'
+
+interface Props {
+	posts: Post[]
+}
+const { posts } = Astro.props
+---
+
+<ul class="border-b border-line">
+	{
+		posts.map((post) => (
+			<li class="border-t border-line">
+				<a
+					href={`/blog/${post.id}/`}
+					class="group grid gap-x-8 gap-y-2 py-7 transition-colors sm:grid-cols-[9rem_1fr_auto] sm:items-baseline">
+					<time class="font-mono text-xs text-muted" datetime={post.data.date.toISOString()}>
+						{formatDate(post.data.date)}
+					</time>
+					<span>
+						<span class="block text-xl font-medium tracking-[-0.02em] text-balance transition-colors group-hover:text-accent sm:text-2xl">
+							{post.data.title}
+						</span>
+						<span class="mt-2 block max-w-2xl leading-relaxed text-fg-2">{post.data.description}</span>
+					</span>
+					<span class="flex items-center gap-3 font-mono text-xs text-muted">
+						{post.body && <span>{readingTime(post.body)} min</span>}
+						<Icon
+							name="akar-icons:arrow-right"
+							class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent"
+						/>
+					</span>
+				</a>
+			</li>
+		))
+	}
+</ul>
