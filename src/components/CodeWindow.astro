@@ -14,7 +14,7 @@ const projectLinks = Object.fromEntries(projects.map((p) => [slug(p.title), p.li
 <div class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line font-mono text-[0.8rem] leading-[1.75] sm:text-sm lg:grid-cols-[1.35fr_1fr]">
 	<!-- editor -->
 	<div class="min-w-0 bg-ink-2">
-		<div class="flex items-center gap-2 border-b border-line px-4 py-2.5">
+		<div class="flex h-11 items-center gap-2 border-b border-line px-4">
 			<span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80"></span>
 			<span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80"></span>
 			<span class="h-2.5 w-2.5 rounded-full bg-[#28c840]/80"></span>
@@ -32,7 +32,7 @@ const projectLinks = Object.fromEntries(projects.map((p) => [slug(p.title), p.li
 
 	<!-- terminal: type "help" -->
 	<div class="flex min-w-0 flex-col bg-ink-2" data-terminal data-projects={JSON.stringify(projectLinks)}>
-		<div class="flex items-center justify-between border-b border-line px-4 py-2.5 text-xs text-muted">
+		<div class="flex h-11 items-center justify-between border-b border-line px-4 text-xs text-muted">
 			<span>zsh — ~/tim</span>
 			<span class="hidden sm:inline">try: help</span>
 		</div>
