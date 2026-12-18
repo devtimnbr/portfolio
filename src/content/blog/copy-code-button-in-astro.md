@@ -4,7 +4,8 @@ description: "Add a small copy button to code examples rendered from Markdown in
 author: "Tim Neubauer"
 date: "14 Jan 2023"
 block: 771911
-img: "/blog/copy-code.webp"
+img: '/blog/copy-code-button-in-astro.webp'
+imgAlt: 'Title graphic: "A copy button for Astro code blocks."'
 draft: false
 ---
 

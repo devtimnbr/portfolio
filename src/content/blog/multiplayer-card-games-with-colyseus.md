@@ -2,8 +2,8 @@
 title: 'Twelve Card Games, One Server: How Filz Keeps Every Player Honest'
 description: 'Filz is a browser card table for Mau Mau, Schwimmen, Doppelkopf and more. This is the architecture behind it: pure game rules, a Colyseus room that trusts nothing the client sends, and views that only show you your own cards.'
 author: 'Tim Neubauer'
-date: '2026-12-18'
-block: 980652
+date: '2026-12-17'
+block: 980539
 img: '/blog/multiplayer-card-games-with-colyseus.webp'
 imgAlt: 'Title graphic: "Twelve card games, one honest server."'
 tags: ['typescript', 'colyseus', 'multiplayer', 'game-dev']

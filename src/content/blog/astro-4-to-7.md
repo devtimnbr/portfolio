@@ -2,8 +2,8 @@
 title: 'Three Major Versions Later: Moving This Site from Astro 4 to Astro 7'
 description: 'This site sat on Astro 4 and Tailwind 3 for almost two years. Here is what changed on the way to Astro 7 and Tailwind 4, and the one-line fix that had quietly broken every deploy.'
 author: 'Tim Neubauer'
-date: '2026-12-18'
-block: 980652
+date: '2026-12-13'
+block: 979972
 img: '/blog/astro-4-to-7.webp'
 imgAlt: 'Title graphic: "Astro 4 → Astro 7: three major versions, one red build."'
 tags: ['astro', 'tailwind', 'cloudflare']

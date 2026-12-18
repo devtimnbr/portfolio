@@ -4,7 +4,8 @@ description: "Read form values, send them with fetch, and handle a submission in
 author: "Tim Neubauer"
 date: "06 Jan 2023"
 block: 770693
-img: "/blog/formdata_object.webp"
+img: '/blog/the-formdata-object.webp'
+imgAlt: 'Title graphic: "Forms with vanilla JavaScript."'
 draft: false
 ---
 

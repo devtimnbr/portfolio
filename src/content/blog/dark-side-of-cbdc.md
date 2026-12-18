@@ -5,6 +5,7 @@ author: 'Tim Neubauer'
 date: '28 Jun 2023'
 block: 796281
 img: '/blog/dark-side-of-cbdc.webp'
+imgAlt: 'Title graphic: "The dark side of central bank digital currencies."'
 draft: false
 ---
 

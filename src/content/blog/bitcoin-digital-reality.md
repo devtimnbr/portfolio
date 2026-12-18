@@ -4,7 +4,8 @@ description: 'Bitcoin connects digital ownership to a physical cost. This articl
 author: 'Tim Neubauer'
 date: '05 Jul 2023'
 block: 797322
-img: '/blog/bitcoin_reality.webp'
+img: '/blog/bitcoin-digital-reality.webp'
+imgAlt: 'Title graphic: "Proof of work: a true digital reality."'
 draft: false
 ---
 
