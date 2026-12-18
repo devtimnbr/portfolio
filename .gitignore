@@ -20,3 +20,6 @@ pnpm-debug.log*
 
 # astro generated types
 .astro/
+
+# wrangler local state
+.wrangler/

@@ -5,7 +5,11 @@ const field =
 	'mt-2 w-full rounded-xl border border-line bg-ink-2 px-4 py-3 text-fg transition-colors outline-none hover:border-line-strong focus:border-accent'
 ---
 
-<form id="contact-form" class="w-full" method="post" action={import.meta.env.PUBLIC_MAILER_API}>
+<form id="contact-form" class="w-full" method="post" action="/api/contact">
+	<!-- Honeypot: hidden from people, bots fill it in and get silently dropped by the Worker. -->
+	<div class="hidden" aria-hidden="true">
+		<label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+	</div>
 	<div class="grid gap-5 sm:grid-cols-2">
 		<label class="block">
 			<span class="label">Name</span>
@@ -43,6 +47,21 @@ const field =
 		const busy = button.querySelector('[data-busy]')!
 		const status = form.querySelector<HTMLElement>('#form-status')!
 
+		const showResult = (ok: boolean) => {
+			status.className = 'mt-4 min-h-6 text-sm'
+			status.textContent = ok
+				? 'Thanks! Your message is on its way.'
+				: 'Something went wrong. Please try again or send me an email.'
+			status.classList.add(ok ? 'text-fg' : 'text-accent')
+		}
+
+		// Without JavaScript the Worker redirects back to /?contact=sent|error#contact.
+		const result = new URLSearchParams(location.search).get('contact')
+		if (result === 'sent' || result === 'error') {
+			showResult(result === 'sent')
+			history.replaceState(null, '', location.pathname + location.hash)
+		}
+
 		const setBusy = (on: boolean) => {
 			button.disabled = on
 			idle.classList.toggle('hidden', on)
@@ -56,14 +75,16 @@ const field =
 			status.className = 'mt-4 min-h-6 text-sm'
 
 			try {
-				const response = await fetch(form.action, { method: 'POST', body: new FormData(form) })
+				const response = await fetch(form.action, {
+					method: 'POST',
+					body: new FormData(form),
+					headers: { Accept: 'application/json' },
+				})
 				if (!response.ok) throw new Error(`HTTP ${response.status}`)
 				form.reset()
-				status.textContent = 'Thanks! Your message is on its way.'
-				status.classList.add('text-fg')
+				showResult(true)
 			} catch {
-				status.textContent = 'Something went wrong. Please try again or send me an email.'
-				status.classList.add('text-accent')
+				showResult(false)
 			} finally {
 				setBusy(false)
 			}
