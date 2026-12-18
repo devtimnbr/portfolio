@@ -11,7 +11,9 @@
 		"dev": "astro dev",
 		"start": "astro dev",
 		"build": "astro build",
-		"preview": "astro preview",
+		"preview": "astro build && wrangler dev",
+		"deploy": "astro build && wrangler deploy",
+		"cf-typecheck": "tsc -p worker",
 		"check": "astro check",
 		"astro": "astro"
 	},
@@ -28,9 +30,11 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
+		"@cloudflare/workers-types": "^5.20261216.1",
 		"@iconify-json/akar-icons": "^1.2.7",
 		"prettier": "^3.10.3",
 		"prettier-plugin-astro": "^1.1.2",
-		"typescript": "^6.0.3"
+		"typescript": "^6.0.3",
+		"wrangler": "^4.175.0"
 	}
 }

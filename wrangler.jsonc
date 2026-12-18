@@ -1,0 +1,33 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "portfolio",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page",
+		// Only the contact endpoint hits the Worker, everything else is served straight from assets.
+		"run_worker_first": ["/api/*"]
+	},
+	// Cloudflare Email Service. Free plan: only verified destination addresses (Email Routing > Destination Addresses).
+	"send_email": [
+		{
+			"name": "EMAIL",
+			"destination_address": "timneubauer.dev@gmail.com"
+		}
+	],
+	"ratelimits": [
+		{
+			"name": "CONTACT_LIMITER",
+			"namespace_id": "2001",
+			"simple": { "limit": 5, "period": 60 }
+		}
+	],
+	"vars": {
+		"CONTACT_TO": "timneubauer.dev@gmail.com",
+		"CONTACT_FROM": "contact@timneubauer.dev"
+	},
+	"observability": { "enabled": true }
+}
