@@ -1,14 +1,26 @@
 ---
-import { getCollection } from 'astro:content';
-// 1. Generate a new path for every collection entry
+import { render } from 'astro:content'
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro'
+import { getPosts, type Post } from '../../lib/blog'
+
 export async function getStaticPaths() {
-  const blogEntries = await getCollection('blog');
-  return blogEntries.map(entry => ({
-    params: { slug: entry.slug }, props: { entry },
-  }));
+	const posts = await getPosts()
+	return posts.map((post, i) => ({
+		params: { slug: post.id },
+		props: { post, newer: posts[i - 1], older: posts[i + 1] },
+	}))
 }
-// 2. For your template, you can get the entry directly from the prop
-const { entry } = Astro.props;
-const { Content } = await entry.render();
+
+interface Props {
+	post: Post
+	newer?: Post
+	older?: Post
+}
+
+const { post, newer, older } = Astro.props
+const { Content, headings } = await render(post)
 ---
-<Content />
+
+<BlogPostLayout post={post} headings={headings} newer={newer} older={older}>
+	<Content />
+</BlogPostLayout>

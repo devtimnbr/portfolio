@@ -1,11 +1,19 @@
 ---
-import BlogPostList from '../../components/BlogPostList.astro';
-import ContactForm from '../../components/ContactForm.astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogPostList from '../../components/BlogPostList.astro'
+import ContactForm from '../../components/ContactForm.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { site } from '../../constants/socials'
 ---
 
-<BaseLayout>
-  <h1 class="text-center">Blog</h1>
-  <BlogPostList />
-  <ContactForm />
+<BaseLayout
+	title={`Blog | ${site.name}`}
+	description="Notes on building for the web: Astro, Cloudflare, real-time apps, self-hosting and the occasional Bitcoin essay.">
+	<section class="mt-0! flex flex-col items-center">
+		<h1 class="text-center">_blog</h1>
+		<p class="comment mt-4 text-center">
+			// notes from the workbench. <a href="/rss.xml" class="underline">subscribe via RSS</a>
+		</p>
+		<BlogPostList />
+	</section>
+	<ContactForm />
 </BaseLayout>

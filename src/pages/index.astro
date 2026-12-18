@@ -6,161 +6,138 @@ import BlogPostList from '../components/BlogPostList.astro'
 import ContactForm from '../components/ContactForm.astro'
 import CTA from '../components/CTA.astro'
 import { socials } from '../constants/socials'
+import { projects, smallProjects } from '../data/projects'
 
-const projects = [
-	{
-		img: '/projects/coinfeedpro.png',
-		links: ['https://coinfeedpro.com'],
-		title: 'COINFEEDPRO',
-		comment: 'Python, Flask, Docker, SQLite',
-		description:
-			'Presenting COINFEEDPRO, my CS50 final project, an innovative RSS feed aggregator is crafted for the cryptocurrency domain, featuring cutting-edge elements such as AI-driven sentiment analysis and a personalized news stream. Beyond these, the application boasts real-time news updates and a seamless theme switcher, enhancing the overall user experience. While developing this project I got more familiar with Python, Flask and Hugging Face AI models with transformers.',
-	},
-	{
-		img: '/projects/dca.png',
-		links: ['https://github.com/devtimnbr/crypto-dca-bot'],
-		title: 'Crypto DCA Bot',
-		comment: 'TypeScript, Docker',
-		description:
-			'Within the framework of my investment strategy, I spearheaded the development of the Crypto DCA Bot project. This project showcases an automated cryptocurrency investment script, meticulously engineered with the CCXT library. It excels in executing cryptocurrency purchases, tailoring each transaction according to user-configured settings while strictly abiding by the dollar-cost averaging strategy.',
-	},
-	{
-		img: '/projects/bitcoin-is-complex.com.png',
-		links: ['https://bitcoin-is-complex.com', 'https://github.com/devtimnbr/bitcoin-is-complex'],
-		title: 'Bitcoin Is Complex',
-		comment: 'HTML, CSS, JavaScript',
-		description:
-			"In 'Bitcoin is Complex', I invite you to join me on a captivating journey into the intricate world of Bitcoin. This project, born out of my exploration during the Harvard CS50 course, delves into the enigmatic nature of this revolutionary digital currency. From the lens of mathematics, physics, informatics, biology, economics, and the rich tapestry of monetary history, we unravel the diverse dimensions that converge to shape the complexity of Bitcoin. ",
-	},
-	{
-		img: '/projects/race-fuel-calculator.pages.dev.png',
-		links: [
-			'https://race-fuel-calculator.pages.dev',
-			'https://github.com/devtimnbr/race-fuel-calculator',
-		],
-		title: 'Sim Racing Fuel Calculator',
-		comment: 'Svelte, Tailwind, TypeScript, PWA',
-		description:
-			"The 'Sim Racing Fuel Calculator' was as an afternoon project, serving dual purposes: to keep my coding skills sharp and to enhance my enjoyment of a new hobby. This handy tool allows you to calculate the precise amount of fuel required based on various factors such as lap time, race duration, and fuel consumption. Whether you're a seasoned sim racer or a newcomer, this calculator simplifies the fuel planning process, ensuring you're always prepared for your virtual races.",
-	},
-	{
-		img: '/projects/sharp.png',
-		links: ['https://github.com/devtimnbr/siom'],
-		title: 'Siom',
-		comment: 'Nodejs, TypeScript, Sharp, Docker',
-		description:
-			'Siom, short for Sharp Image Optimizer Microservice, is a versatile tool designed to resize images on the fly and effortlessly convert them to the WebP format. Throughout my journey, I conceptualized and built Siom as a robust image optimization solution, catering to the growing need for responsive and efficient web content. Siom streamlines the image optimization process, elevating web performance and enhancing the user experience.',
-	},
-	{
-		img: '/projects/cloudflare.jpg',
-		links: ['https://github.com/devtimnbr/cloudflare-formdata-mailer'],
-		title: 'Cloudflare FormData Mailer',
-		comment: 'Cloudflare Workers, TypeScript',
-		description:
-			"'Cloudflare FormData Mailer' is a Cloudflare worker project designed to seamlessly send emails through the Mailchannel API. It efficiently constructs email content from the request FormData object, simplifying the email-sending process.",
-	},
+const stack = [
+	{ icon: 'logos:typescript-icon', label: 'TypeScript' },
+	{ icon: 'logos:javascript', label: 'JavaScript' },
+	{ icon: 'logos:react', label: 'React' },
+	{ icon: 'logos:nextjs-icon', label: 'Next.js' },
+	{ icon: 'logos:svelte-icon', label: 'Svelte' },
+	{ icon: 'vscode-icons:file-type-astro', label: 'Astro' },
+	{ icon: 'logos:tailwindcss-icon', label: 'Tailwind CSS' },
+	{ icon: 'logos:nodejs-icon', label: 'Node.js' },
+	{ icon: 'logos:php', label: 'PHP' },
+	{ icon: 'skill-icons:wordpress', label: 'WordPress' },
+	{ icon: 'skill-icons:golang', label: 'Go' },
+	{ icon: 'logos:postgresql', label: 'PostgreSQL' },
+	{ icon: 'logos:docker-icon', label: 'Docker' },
+	{ icon: 'vscode-icons:file-type-nix', label: 'Nix' },
+	{ icon: 'logos:cloudflare-icon', label: 'Cloudflare' },
+	{ icon: 'cib:bitcoin', label: 'Bitcoin', class: 'text-[#f2a900]' },
 ]
 ---
 
 <BaseLayout>
-	<>
-		<header id="hello" class="flex items-center flex-col-reverse md:flex-row w-full">
-			<div class="flex-1 mt-10 w-full">
-				<p class="text-lg font-medium">Hi all, I am</p>
-				<h1 class="font-medium">Tim Neubauer</h1>
-				<h2 class="text-gradient subheading">&gt; Full-Stack Engineer</h2>
-				<div class="font-medium mt-9 flex flex-col space-y-1">
-					<p class="comment">// personal data</p>
-					<p>
-						<span class="text-[#4D5BCE]">let{' '}</span>
-						<span class="text-[#43D9AD]">age</span> =
-						<span id="age" class="text-[#E99287]">25</span>
-					</p>
-					<p>
-						<span class="text-[#4D5BCE]">let{' '}</span>
-						<span class="text-[#43D9AD]">location</span> =
-						<span class="text-[#E99287]">"Potsdam & Greifswald, Germany"</span>
-					</p>
-					<p class="comment pt-4">// list of my social links</p>
-					<p>
-						<span class="text-[#4D5BCE]">const{' '}</span>
-						<span class="text-[#43D9AD]">github</span> =
-						<a class="text-[#E99287]" href={socials.github}>“{socials.github}”</a>
-					</p>
-					<p>
-						<span class="text-[#4D5BCE]">const{' '}</span>
-						<span class="text-[#43D9AD]">twitter_x</span> =
-						<a href={socials.twitter} class="text-[#E99287]">“{socials.twitter}”</a>
-					</p>
-
-					<CTA />
-				</div>
-			</div>
-			<div class="flex-1 flex justify-center items-center">
-				<img src="/hello.svg" />
-			</div>
-		</header>
-		<section
-			id="about"
-			class="flex items-center flex-col-reverse md:flex-row max-w-6xl mx-auto gap-x-16">
-			<div class="flex-1 flex justify-center items-center">
-				<div class="flex flex-wrap showcase gap-16 mt-12 justify-center">
-					<Icon name="vscode-icons:file-type-html" />
-					<Icon name="vscode-icons:file-type-css" />
-					<Icon name="logos:javascript" />
-					<Icon name="logos:typescript-icon" />
-
-					<Icon name="logos:react" />
-					<Icon name="logos:svelte-icon" />
-					<Icon name="vscode-icons:file-type-astro" />
-					<Icon name="htmx" />
-
-					<Icon name="logos:nodejs-icon" />
-					<Icon name="skill-icons:golang" />
-					<Icon name="logos:postgresql" />
-					<Icon name="logos:docker-icon" />
-
-					<Icon name="logos:cloudflare-icon" />
-					<Icon name="logos:git-icon" />
-					<Icon name="cib:bitcoin" class="text-[#f2a900]" />
-					<div class="hidden sm:block md:hidden lg:block">
-						<Icon name="lightning" />
-					</div>
-				</div>
-			</div>
-			<div class="flex-1">
-				<h3 class="text-4xl font-medium">_about-me</h3>
-				<p class="comment mt-2">// get a small overview of who i am</p>
-				<p class="mt-9 text-justify">
-					As a self-taught Full-Stack Developer, I'm passionate about staying updated on the latest
-					web technologies. I've sharpened my skills through platforms like Codecademy, earning
-					multiple certificates. In my free time, I keep an eye on tech trends, focusing on cloud
-					computing and Bitcoin. I believe in continuous learning, actively seeking out online
-					resources and communities to expand my knowledge. I've proven my skills by tackling
-					real-world challenges and embracing new opportunities. Even though I don't have a
-					traditional computer science background, my dedication and competence as a developer show
-					in my projects. My aim is to keep growing and stay ahead in my field.
+	<header id="hello" class="flex w-full flex-col-reverse items-center md:flex-row">
+		<div class="mt-10 w-full flex-1">
+			<p class="text-lg font-medium">Hi all, I am</p>
+			<h1 class="font-medium">Tim Neubauer</h1>
+			<p class="text-gradient subheading mt-2 font-medium">&gt; Senior Full-Stack Engineer</p>
+			<div class="mt-9 flex flex-col space-y-1 font-medium">
+				<p class="comment">// personal data</p>
+				<p>
+					<span class="text-keyword">let </span><span class="text-variable">location</span>{' = '}
+					<span class="text-string">"Greifswald, Germany"</span>
 				</p>
+				<p>
+					<span class="text-keyword">let </span><span class="text-variable">studio</span>{' = '}
+					<a class="text-string" href={socials.ahoiweb}>"ahoiweb.de"</a>
+				</p>
+				<p class="comment pt-4">// list of my social links</p>
+				<p class="break-all sm:break-normal">
+					<span class="text-keyword">const </span><span class="text-variable">github</span>{' = '}
+					<a class="text-string" href={socials.github}>“{socials.github}”</a>
+				</p>
+				<p class="break-all sm:break-normal">
+					<span class="text-keyword">const </span><span class="text-variable">x</span>{' = '}
+					<a class="text-string" href={socials.x}>“{socials.x}”</a>
+				</p>
+
 				<CTA />
 			</div>
-		</section>
-		<section id="projects" class="flex flex-col">
-			<h3 class="text-4xl font-medium">_projects</h3>
-			<div>
-				<div id="projects-list" class="flex flex-col justify-between w-full mt-12">
-					{projects.map((project) => <ProjectCard {...project} />)}
-				</div>
-				<CTA center />
+		</div>
+		<div class="flex flex-1 items-center justify-center">
+			<img src="/hello.svg" alt="Cartoon avatar of Tim waving hello" width="520" height="520" />
+		</div>
+	</header>
+
+	<section id="about" class="mx-auto flex max-w-6xl flex-col-reverse items-center gap-x-16 md:flex-row">
+		<div class="flex flex-1 items-center justify-center">
+			<ul class="showcase mt-12 flex flex-wrap justify-center gap-16" aria-label="Tools I work with">
+				{
+					stack.map((item) => (
+						<li title={item.label}>
+							<Icon name={item.icon} class={item.class} aria-label={item.label} role="img" />
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<div class="flex-1">
+			<h2 class="text-4xl font-medium">_about-me</h2>
+			<p class="comment mt-2">// a short overview of who I am</p>
+			<div class="mt-9 space-y-4 leading-relaxed">
+				<p>
+					I'm a senior full-stack engineer from Greifswald on the Baltic coast. I taught myself to code,
+					first with online courses and certificates, then by shipping real projects. Years of agency work
+					taught me both halves of a web project: the interface people use, and the APIs, servers and
+					deployments behind it.
+				</p>
+				<p>
+					Today I build websites, web apps and APIs, mostly with TypeScript, Astro, React and Svelte,
+					with PHP and WordPress where a client already runs it, and Go on the backend. I like running
+					things close to the user on Cloudflare, I manage my own servers declaratively with Nix, and I
+					care about pages that load fast and still work without JavaScript.
+				</p>
+				<p>
+					Through <a class="text-link underline underline-offset-4" href={socials.ahoiweb}>Ahoi Web</a> I
+					work directly with small businesses and freelancers. In my spare time I build side projects like
+					a multiplayer card table and keep reading about Bitcoin and money.
+				</p>
 			</div>
-		</section>
-		<section id="blog" class="flex flex-col items-center justify-center">
-			<h3 class="text-4xl font-medium">_blog</h3>
+			<CTA />
+		</div>
+	</section>
 
-			<BlogPostList limit={3} />
+	<section id="projects" class="flex flex-col">
+		<h2 class="text-4xl font-medium">_projects</h2>
+		<p class="comment mt-2">// what I'm building and running right now</p>
+		<div id="projects-list" class="mt-12 flex w-full flex-col justify-between">
+			{projects.map((project, i) => <ProjectCard {...project} reverse={i % 2 === 1} />)}
+		</div>
 
-			<a href="/blog/" class="btn-primary mt-12 block">See more blog posts</a>
-		</section>
+		<div class="mt-16 border-t border-line pt-12">
+			<h3 class="text-xl font-bold">_more-on-github</h3>
+			<p class="comment mt-1">// smaller tools, still open source</p>
+			<ul class="mt-6 grid gap-6 md:grid-cols-2">
+				{
+					smallProjects.map((item) => (
+						<li class="rounded-md border border-line p-5 transition-colors hover:border-violet">
+							<a href={item.href} class="group block" rel="noopener">
+								<span class="flex items-center justify-between gap-4 font-bold">
+									{item.title}
+									<Icon name="akar-icons:arrow-up-right" class="h-4 w-4 text-muted group-hover:text-ink" />
+								</span>
+								<span class="comment mt-1 block text-sm">// {item.stack}</span>
+								<span class="mt-2 block text-sm leading-relaxed">{item.description}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<CTA center />
+	</section>
 
-		<ContactForm />
-	</>
+	<section id="blog" class="flex flex-col items-center justify-center">
+		<h2 class="text-4xl font-medium">_blog</h2>
+		<p class="comment mt-2 text-center">// notes from the workbench</p>
+
+		<BlogPostList limit={3} />
+
+		<a href="/blog/" class="btn-primary mt-12">See all blog posts</a>
+	</section>
+
+	<ContactForm />
 </BaseLayout>

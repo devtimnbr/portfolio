@@ -1,10 +1,16 @@
-import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
-import icon from 'astro-icon';
+// @ts-check
+import { defineConfig } from 'astro/config'
+import tailwindcss from '@tailwindcss/vite'
+import icon from 'astro-icon'
+import sitemap from '@astrojs/sitemap'
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [tailwind({
-    applyBaseStyles: false
-  }), icon()]
-});
+	site: 'https://timneubauer.dev',
+	trailingSlash: 'ignore',
+	devToolbar: { enabled: false },
+	integrations: [icon(), sitemap()],
+	vite: {
+		plugins: [tailwindcss()],
+	},
+})

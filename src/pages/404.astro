@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { site } from '../constants/socials'
+---
+
+<BaseLayout title={`404 | ${site.name}`} description="This page does not exist.">
+	<section class="mt-0! flex flex-col items-start font-medium">
+		<p class="comment">// error</p>
+		<h1 class="mt-2">404</h1>
+		<p class="mt-6 space-y-1">
+			<span class="text-keyword">throw new</span>
+			<span class="text-variable">NotFoundError</span>(<span class="text-string">"this page went missing"</span>)
+		</p>
+		<a href="/" class="btn-primary mt-12">Back to the start</a>
+	</section>
+</BaseLayout>

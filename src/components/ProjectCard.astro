@@ -1,54 +1,55 @@
 ---
 import { Icon } from 'astro-icon/components'
+import type { Project } from '../data/projects'
 
-interface Props {
-	class?: string
-	links: string[]
-	img: string
-	title: string
-	comment: string
-	description: string
-}
+type Props = Project & { reverse?: boolean }
 
-const { links, img, title, comment, description } = Astro.props
+const { links, img, imgAlt, title, stack, description, label, reverse } = Astro.props
+
+const linkMeta = (href: string) =>
+	href.startsWith('https://github.com')
+		? { icon: 'akar-icons:github-fill', text: 'Source on GitHub' }
+		: { icon: 'akar-icons:link-chain', text: new URL(href).hostname.replace(/^www\./, '') }
 ---
 
-<div
-	id="project"
-	class={`border-y border-[#1E2D3D] w-full py-16 flex flex-col md:flex-row items-center md:gap-x-16`}>
+<article
+	class:list={[
+		'flex w-full flex-col items-center border-y border-line py-16 first:border-t-0 first:pt-0 last:border-b-0 last:pb-0 md:gap-x-16',
+		reverse ? 'md:flex-row-reverse' : 'md:flex-row',
+	]}>
 	<div class="w-full flex-1 lg:flex-2">
 		<img
 			src={img}
-			class="w-full h-56 md:h-72 object-center object-cover md:object-cover md:object-center rounded-md"
+			alt={imgAlt}
+			loading="lazy"
+			decoding="async"
+			width="1440"
+			height="900"
+			class="h-56 w-full rounded-md object-cover object-top md:h-72"
 		/>
 	</div>
 
-	<div id="project-info" class="m-0 w-full flex-1 lg:flex-3">
-		<p class="text-xl font-bold mt-6 md:mt-0 tracking-wide">{title}</p>
-		<p class="comment mt-1">// {comment}</p>
-		<p class="mt-2">
-			{description}
-		</p>
-		<div class="flex mt-4 gap-y-2 gap-x-6 flex-wrap">
-			{
-				links?.length > 0 &&
-					links.map((link) => (
-						<div class="text-sm text-[#95AAFB]">
-							<a href={link} class="flex cursor-pointer items-center">
-								<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#2A337E] shrink-0">
-									{link.includes('https://github.com') ? (
-										<Icon name="akar-icons:github-fill" class="h-4 w-4" />
-									) : (
-										<Icon name="akar-icons:link-chain" class="h-4 w-4" />
-									)}
+	<div class="m-0 w-full flex-1 lg:flex-3">
+		{label && <p class="mt-6 text-xs tracking-widest text-variable uppercase md:mt-0">{label}</p>}
+		<h3 class:list={['text-xl font-bold tracking-wide', label ? 'mt-1' : 'mt-6 md:mt-0']}>{title}</h3>
+		<p class="comment mt-1">// {stack.join(', ')}</p>
+		<p class="mt-3 leading-relaxed">{description}</p>
+		{
+			links.length > 0 && (
+				<div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+					{links.map((href) => {
+						const meta = linkMeta(href)
+						return (
+							<a href={href} class="flex items-center text-sm text-link" rel="noopener">
+								<span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-badge">
+									<Icon name={meta.icon} class="h-4 w-4" />
 								</span>
-								<span class="ml-3">
-									{link.includes('https://github.com') ? 'GitHub' : 'Website'}
-								</span>
+								<span class="ml-3">{meta.text}</span>
 							</a>
-						</div>
-					))
-			}
-		</div>
+						)
+					})}
+				</div>
+			)
+		}
 	</div>
-</div>
+</article>

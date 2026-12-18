@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/BlogPostLayout.astro
 title: 'The Power of Bitcoin: How Proof of Work Achieves a True Digital Reality'
 description: 'Bitcoin connects digital ownership to a physical cost. This article looks at how proof of work creates that connection, and what it means for trust, security, and energy.'
 author: 'Tim Neubauer'

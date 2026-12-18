@@ -1,65 +1,30 @@
 ---
-// TO-DO: write comment and rename to more precise names
+import type { MarkdownHeading } from 'astro'
+
 interface Props {
-    headers: { depth: number; slug: string; text: string }[]
+	headings: MarkdownHeading[]
 }
 
-const { headers } = Astro.props
-
-interface Item {
-    depth: number
-    slug: string
-    text: string
-    subheadings?: Item[]
-}
-
-function convert(headers: Item[], maxDepth: number): Item[] {
-    const items: Item[] = []
-
-    for (let i = 0; i < headers.length; i++) {
-        const currentDepth = headers[i].depth
-        const nextDepth = i + 1 < headers.length ? headers[i + 1].depth : 0
-
-        if (nextDepth > currentDepth && currentDepth <= maxDepth) {
-            let endIndex = i + 1
-            while (endIndex < headers.length && headers[endIndex].depth > currentDepth) {
-                endIndex++
-            }
-
-            const subheadings = convert(headers.slice(i + 1, endIndex), maxDepth)
-            items.push({ ...headers[i], subheadings })
-
-            i = endIndex - 1
-        } else if (currentDepth <= maxDepth) {
-            items.push({ ...headers[i], subheadings: [] })
-        }
-    }
-
-    return items
-}
-
-const converted = convert(
-    headers.map((el) => ({ ...el, subheadings: [] })),
-    2
-)
-
-
+// Only top-level sections (h2) to keep the list short.
+const items = Astro.props.headings.filter((heading) => heading.depth === 2)
 ---
-<ol>
-    {
-        converted.map((el, i) => (
-            <li class="m-0 flex p-0">
-                <a class="flex space-x-2" href={`#${el.slug}`}>
-                    <span class="block">{i+1}.</span>
-                    <span class="underline">{el.text}</span>
-                </a>
 
-                {el.subheadings && (
-                    <div class="ml-8">
-                        <Astro.self headers={el.subheadings} />
-                    </div>
-                )}
-            </li>
-        ))
-    }
-</ol>
+{
+	items.length > 1 && (
+		<nav aria-labelledby="toc-title" class="mt-2 rounded-md border border-line bg-night-deep/50 p-6">
+			<p id="toc-title" class="m-0! text-sm font-bold tracking-widest text-muted uppercase">
+				Table of contents
+			</p>
+			<ol class="mt-3 list-none space-y-1 pl-0 text-sm">
+				{items.map((heading, i) => (
+					<li class="flex gap-2">
+						<span class="text-muted">{String(i + 1).padStart(2, '0')}</span>
+						<a class="underline-offset-4 hover:underline" href={`#${heading.slug}`}>
+							{heading.text}
+						</a>
+					</li>
+				))}
+			</ol>
+		</nav>
+	)
+}

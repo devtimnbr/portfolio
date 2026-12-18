@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/BlogPostLayout.astro
 title: "Adding a Copy Code Button in Astro Markdown Code Blocks"
 description: "Add a small copy button to code examples rendered from Markdown in Astro, with feedback when a snippet reaches the clipboard."
 author: "Tim Neubauer"
@@ -29,7 +28,6 @@ Astro lets a Markdown file choose its layout through frontmatter. For example, a
 
 ````markdown
 ---
-layout: ./layouts/BlogPostLayout.astro
 ---
 
 # Post Title

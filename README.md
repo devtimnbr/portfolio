@@ -1,45 +1,34 @@
-# Astro Starter Kit: Minimal
+# timneubauer.dev
 
-```
-npm create astro@latest -- --template minimal
-```
+Personal site of Tim Neubauer: about, projects, blog and contact form.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/minimal)
+Static [Astro 7](https://astro.build) site with Tailwind CSS 4, deployed on Cloudflare Pages.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Development
 
-## 🚀 Project Structure
+Requires Node 24 (see `.nvmrc`) and pnpm 11 (`packageManager` in `package.json`, Corepack picks it up).
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+pnpm install
+pnpm dev       # http://localhost:4321
+pnpm check     # type and template diagnostics
+pnpm build     # static output in dist/
+pnpm preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Structure
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `src/pages/index.astro`: home page (hello, about, projects, blog teaser, contact).
+- `src/data/projects.ts`: project cards and the smaller "more on GitHub" list.
+- `src/content/blog/*.md`: blog posts. Schema in `src/content.config.ts`. `draft: true` hides a post in production builds; `block` is the Bitcoin block height at publication.
+- `src/layouts/`: `BaseLayout` (meta tags, nav, footer) and `BlogPostLayout`.
+- `src/styles.css`: Tailwind 4 theme (colours, font) and global styles.
+- `src/pages/rss.xml.ts`: RSS feed. The sitemap comes from `@astrojs/sitemap`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Contact form
 
-## 🧞 Commands
+The form posts `FormData` to the URL in `PUBLIC_MAILER_API` (a separate Cloudflare Worker, see [cloudflare-formdata-mailer](https://github.com/devtimnbr/cloudflare-formdata-mailer)). Set it in `.env` locally and as an environment variable in the Pages project.
 
-All commands are run from the root of the project, from a terminal:
+## Deployment
 
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `npm install`          | Installs dependencies                            |
-| `npm run dev`          | Starts local dev server at `localhost:3000`      |
-| `npm run build`        | Build your production site to `./dist/`          |
-| `npm run preview`      | Preview your build locally, before deploying     |
-| `npm run astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The Cloudflare Pages project `portfolio` builds every push: `main` goes to production (timneubauer.dev), every other branch gets a preview URL `<branch>.portfolio-29i.pages.dev`.

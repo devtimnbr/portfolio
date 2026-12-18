@@ -2,62 +2,104 @@
 import '../styles.css'
 import '@fontsource-variable/fira-code'
 import { Icon } from 'astro-icon/components'
+import { ClientRouter } from 'astro:transitions'
 import Navbar from '../components/Navbar.astro'
-import { socials } from '../constants/socials'
-import { ViewTransitions } from 'astro:transitions'
+import { site, socials } from '../constants/socials'
+
+interface Props {
+	title?: string
+	description?: string
+	image?: string
+	imageAlt?: string
+	article?: { publishedTime: Date; author: string; tags?: string[] }
+}
+
+const {
+	title = site.title,
+	description = site.description,
+	image = '/og-image.png',
+	imageAlt = 'Tim Neubauer, senior full-stack engineer',
+	article,
+} = Astro.props
+
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const ogImage = new URL(image, Astro.site)
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content={site.name} />
+		<link rel="canonical" href={canonical} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<link rel="alternate" type="application/rss+xml" title={`${site.name} | Blog`} href="/rss.xml" />
+
 		<!-- favicons -->
-		<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
 		<link rel="manifest" href="/favicons/site.webmanifest" />
-		<link rel="shortcut icon" href="/favicons/favicon.ico" />
+		<meta name="theme-color" content="#232339" />
 
-		<meta name="msapplication-TileColor" content="#da532c" />
-		<meta name="msapplication-config" content="/favicons/browserconfig.xml" />
-		<meta name="theme-color" content="#ffffff" />
-		<!-- seo -->
-		<title>Tim Neubauer | Full Stack Engineer</title>
-		<meta
-			name="description"
-			content="Certified Full Stack Engineer based in Germany with a passion for the
-    cutting edge."
-		/>
-		<!-- analytics -->
-		<script
-			async
-			src="https://umami.timneubauer.dev/script.js"
-			data-website-id="fecf52b5-59a6-4bb4-8f47-0babc0caaf53"></script>
-		<ViewTransitions />
+		<!-- open graph -->
+		<meta property="og:type" content={article ? 'article' : 'website'} />
+		<meta property="og:site_name" content={site.title} />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:alt" content={imageAlt} />
+		{
+			article && (
+				<>
+					<meta property="article:published_time" content={article.publishedTime.toISOString()} />
+					<meta property="article:author" content={article.author} />
+					{article.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+				</>
+			)
+		}
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:creator" content="@_tndev" />
+
+		<ClientRouter />
+		<slot name="head" />
 	</head>
-	<body class="bg-[#232339] font-fira">
+	<body class="bg-night font-fira">
+		<a
+			href="#main"
+			class="sr-only z-[60] rounded-xs bg-violet px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+			>Skip to content</a
+		>
 		<Navbar />
-		<div class="container mx-auto px-4 md:px-0 py-24 lg:py-40"><slot /></div>
-		<footer
-			class="sm:fixed bottom-0 flex border-t border-[#1E2D3D] text-[#7790a8] bg-[#232339] w-full">
+		<main id="main" class="container mx-auto px-4 py-24 md:px-0 lg:py-40"><slot /></main>
+		<footer class="bottom-0 z-40 flex w-full border-t border-line bg-night text-muted sm:fixed">
 			<div
-				class="container mx-auto px-8 border-x sm:border-x-0 sm:px-0 border-[#1E2D3D] flex flex-col sm:flex-row justify-between items-start sm:items-center">
-				<div class="sm:border-x sm:border-[#1E2D3D] flex">
-					<p class="sm:px-8 pt-2 sm:py-4 flex items-center">
+				class="container mx-auto flex flex-col items-start justify-between border-x border-line px-8 sm:flex-row sm:items-center sm:border-x-0 sm:px-0">
+				<div class="flex sm:border-x sm:border-line">
+					<p class="flex items-center pt-2 sm:px-8 sm:py-4">
 						find me at:
-						<a href={socials.twitter} class="icon ml-2"><Icon name="akar-icons:twitter-fill" /></a>
-
-						<a href={socials.github} class="icon ml-2"><Icon name="akar-icons:github-fill" /></a>
+						<a href={socials.x} class="icon ml-2" aria-label="X (Twitter)"
+							><Icon name="akar-icons:x-fill" /></a
+						>
+						<a href={socials.github} class="icon ml-2" aria-label="GitHub"
+							><Icon name="akar-icons:github-fill" /></a
+						>
+						<a href="/rss.xml" class="icon ml-2" aria-label="RSS feed"><Icon name="akar-icons:rss" /></a>
 					</p>
 				</div>
-				<p class="">
+				<p>
 					<a
-						class="flex sm:px-8 py-2 sm:py-4 items-center sm:border-r border-[#1E2D3D] font-size-"
-						href="mailto:hello@timneubauer.dev">
-						hello@timneubauer.dev <Icon name="clarity:email-solid" class="w-4 h-4 ml-2" />
+						class="flex items-center py-2 sm:border-r sm:border-line sm:px-8 sm:py-4"
+						href={`mailto:${socials.email}`}>
+						{socials.email}
+						<Icon name="clarity:email-solid" class="ml-2 h-4 w-4" />
 					</a>
 				</p>
 			</div>

@@ -1,145 +1,124 @@
 ---
-import type { MarkdownLayoutProps } from 'astro'
-import ContactForm from '../components/ContactForm.astro'
+import type { MarkdownHeading } from 'astro'
 import BaseLayout from './BaseLayout.astro'
+import ContactForm from '../components/ContactForm.astro'
 import TableOfContents from '../components/TableOfContents.astro'
+import { formatDate, readingTime, type Post } from '../lib/blog'
+import { site } from '../constants/socials'
 
-type Props = MarkdownLayoutProps<{
-	// Define frontmatter props here
-	title: string
-	author: string
-	date: string
-	img: string
-	description: string
-	block: number
-}>
+interface Props {
+	post: Post
+	headings: MarkdownHeading[]
+	newer?: Post
+	older?: Post
+}
 
-export type BlogProps = Props
-
-const { frontmatter } = Astro.props
+const { post, headings, newer, older } = Astro.props
+const { title, description, date, block, img, imgAlt, author, tags } = post.data
 ---
 
-<head>
-	<title>{frontmatter.title}</title>
-	<meta name="description" content={frontmatter.description} />
+<BaseLayout
+	title={`${title} | ${site.name}`}
+	description={description}
+	image={img}
+	imageAlt={imgAlt ?? title}
+	article={{ publishedTime: date, author, tags }}>
+	<article class="blog mx-auto max-w-xl lg:max-w-3xl">
+		<a href="/blog/" class="comment text-sm hover:underline">&lt;- all posts</a>
+		<h1 class="mt-6">{title}</h1>
+		<p class="comment mt-4! mb-0! text-xs">
+			// <time datetime={date.toISOString()}>{formatDate(date)}</time>
+			{
+				block && (
+					<>
+						{' '}| block{' '}
+						<a
+							class="underline"
+							href={`https://mempool.space/block/${block}`}
+							target="_blank"
+							rel="noopener"
+							title="Bitcoin block height at publication">
+							{block}
+						</a>
+					</>
+				)
+			}
+			{post.body && <> | {readingTime(post.body)} min read</>} | by {author}
+		</p>
 
-	<!--  Essential META Tags -->
-	<meta property="og:title" content={frontmatter.title} />
-	<meta property="og:type" content="article" />
-	<meta property="og:image" content={frontmatter.img} />
-	<meta property="og:url" content={Astro.url.href} />
-	<meta name="twitter:card" content="summary_large_image" />
+		<p class="mt-6 text-lg">{description}</p>
 
-	<!--  Non-Essential, But Recommended -->
-	<meta property="og:description" content={frontmatter.description} />
-	<meta property="og:site_name" content="Tim Neubauer | Full Stack Engineer" />
-	<meta name="twitter:image:alt" content={frontmatter.title} />
-</head>
+		<img
+			src={img}
+			alt={imgAlt ?? ''}
+			class="mt-12 mb-12 w-full rounded-md object-cover"
+			width="1200"
+			height="630"
+		/>
+
+		<TableOfContents headings={headings} />
+
+		<div class="content">
+			<slot />
+		</div>
+
+		{
+			tags.length > 0 && (
+				<p class="comment mt-12 text-sm">// tags: {tags.map((tag) => `#${tag}`).join(' ')}</p>
+			)
+		}
+
+		<nav class="mt-12 flex flex-col justify-between gap-6 border-t border-line pt-8 sm:flex-row" aria-label="More posts">
+			{
+				older ? (
+					<a href={`/blog/${older.id}/`} class="group sm:max-w-[45%]">
+						<span class="comment block text-sm">&lt;- older</span>
+						<span class="group-hover:underline">{older.data.title}</span>
+					</a>
+				) : (
+					<span />
+				)
+			}
+			{
+				newer && (
+					<a href={`/blog/${newer.id}/`} class="group text-right sm:max-w-[45%]">
+						<span class="comment block text-sm">newer -&gt;</span>
+						<span class="group-hover:underline">{newer.data.title}</span>
+					</a>
+				)
+			}
+		</nav>
+	</article>
+	<ContactForm />
+</BaseLayout>
 
 <script>
-	document.addEventListener('astro:page-load', () => {
-		initCopyCodeButton()
-	})
+	const copyLabel = 'Copy Code'
 
-	let copyButtonLabel = 'Copy Code'
+	function initCopyCodeButtons() {
+		for (const block of document.querySelectorAll<HTMLPreElement>('.blog pre')) {
+			if (block.parentElement?.dataset.copyWrapper) continue
 
-	function initCopyCodeButton() {
-		let codeBlocks = Array.from(document.querySelectorAll('pre'))
-
-		for (let codeBlock of codeBlocks) {
-			let wrapper = document.createElement('div')
+			const wrapper = document.createElement('div')
 			wrapper.style.position = 'relative'
+			wrapper.dataset.copyWrapper = 'true'
 
-			let copyButton = document.createElement('button')
-			copyButton.className = 'copy-code'
-			copyButton.innerHTML = copyButtonLabel
+			const button = document.createElement('button')
+			button.type = 'button'
+			button.className = 'copy-code'
+			button.textContent = copyLabel
 
-			codeBlock.setAttribute('tabindex', '0')
-			codeBlock.appendChild(copyButton)
-			// wrap codebock with relative parent element
-			codeBlock.parentNode?.insertBefore(wrapper, codeBlock)
-			wrapper.appendChild(codeBlock)
+			block.setAttribute('tabindex', '0')
+			block.parentNode?.insertBefore(wrapper, block)
+			wrapper.append(block, button)
 
-			copyButton.addEventListener('click', async () => {
-				await copyCode(codeBlock, copyButton)
+			button.addEventListener('click', async () => {
+				await navigator.clipboard.writeText(block.querySelector('code')?.innerText ?? '')
+				button.textContent = 'Code Copied'
+				setTimeout(() => (button.textContent = copyLabel), 1200)
 			})
 		}
 	}
 
-	async function copyCode(block: HTMLElement, button: HTMLButtonElement) {
-		let code = block.querySelector('code')
-		let text = code?.innerText ? code?.innerText : ''
-
-		await navigator.clipboard.writeText(text)
-
-		// visual feedback that task is completed
-		button.innerText = 'Code Copied'
-
-		setTimeout(() => {
-			button.innerText = copyButtonLabel
-		}, 700)
-	}
+	document.addEventListener('astro:page-load', initCopyCodeButtons)
 </script>
-
-<BaseLayout>
-	<div class="max-w-xl lg:max-w-3xl mx-auto blog">
-		<h1>{frontmatter.title}</h1>
-		<div class="info mt-4">
-			<p class="text-xs">
-				Published at: {frontmatter.date} | <a
-					class="underline"
-					href={'https://timechaincalendar.com/en/block/' + frontmatter.block}
-					target="_blank">{frontmatter.block}</a
-				>
-			</p>
-			<p class="text-xs" style="margin-block-start: 0;">Published by: TimGPT</p>
-		</div>
-
-		<p class="mt-4">{frontmatter.description}</p>
-
-		<img src={frontmatter.img} class="rounded-md h-1/6 mt-12 w-full object-cover mb-12" />
-		<p class="text-xl font-bold mb-0">Table of Contents</p>
-		<TableOfContents headers={Astro.props.headings} />
-		<div>
-			<slot />
-		</div>
-	</div>
-	<ContactForm />
-</BaseLayout>
-
-<style is:global>
-	.blog h1 {
-		@apply text-4xl font-bold;
-	}
-
-	.blog h2 {
-		@apply mb-0 text-3xl font-bold;
-	}
-
-	.blog h3 {
-		@apply mb-0 text-xl font-bold;
-	}
-
-	.blog ol {
-		list-style: auto;
-		list-style-position: inside;
-	}
-
-	.blog ol li {
-		padding: 0.5rem 0;
-	}
-
-	.blog ol li p {
-		display: inline;
-	}
-
-	::marker {
-		display: inline;
-		font-weight: 700;
-	}
-
-	.info p {
-		margin-block-start: 0 !important;
-		margin-block-end: 0 !important;
-	}
-</style>

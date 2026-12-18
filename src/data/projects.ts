@@ -1,0 +1,79 @@
+export interface Project {
+	title: string
+	label?: string
+	img: string
+	imgAlt: string
+	stack: string[]
+	description: string
+	links: string[]
+}
+
+export const projects: Project[] = [
+	{
+		title: 'Ahoi Web',
+		label: 'my studio',
+		img: '/projects/ahoiweb.webp',
+		imgAlt: 'Ahoi Web homepage with the headline "Ihre Website. Klar geplant." next to a lighthouse illustration',
+		stack: ['Astro 7', 'Tailwind CSS 4', 'Svelte', 'Cloudflare Workers'],
+		description:
+			'Ahoi Web is how I work with clients: websites, web apps and APIs for small businesses and freelancers, from the first call to hosting after launch. The site is static Astro on Cloudflare Workers with a hand-drawn SVG harbour, self-hosted fonts and analytics that only run after consent. The contact form delivers mail server-side, is rate-limited at the edge and works without JavaScript.',
+		links: ['https://dev.ahoiweb.de'],
+	},
+	{
+		title: 'Filz',
+		label: 'side project',
+		img: '/projects/filz.webp',
+		imgAlt: 'Filz game library with the banner "Dein Tisch wartet." and tiles for Schwimmen, Mau Mau, Arschloch and Merkduell',
+		stack: ['Svelte 5', 'Three.js', 'Colyseus', 'Node.js', 'TypeScript'],
+		description:
+			'A card table in the browser with twelve games, from Mau Mau and Schwimmen to Doppelkopf. Share a link or a table code and your friends sit down: no app, no account. A Colyseus server checks every move and keeps all seats in sync in real time, and bots fill empty seats if the table wants them. The table renders in WebGL and can be played entirely with the keyboard.',
+		links: ['https://filz.ahoiweb.de'],
+	},
+	{
+		title: 'COINFEEDPRO',
+		label: 'side project, rebuilt',
+		img: '/projects/coinfeedpro.webp',
+		imgAlt: 'COINFEEDPRO "Hot in crypto right now" feed with vote buttons, news sentiment and the most mentioned coins',
+		stack: ['Astro', 'Cloudflare Workers', 'Cloudflare D1', 'TypeScript'],
+		description:
+			'It started as my CS50 final project in Python and Flask. I rebuilt it on Astro and Cloudflare: every ten minutes a cron job pulls 13 crypto news feeds, merges duplicate stories and ranks them by votes and freshness. Voting works without an account and is protected by signed cookies, rate limits and CSRF checks. When a feed fails, the site keeps running and retries it with backoff; a status page shows every source live.',
+		links: ['https://coinfeedpro.com'],
+	},
+	{
+		title: 'Bitcoin Is Complex',
+		img: '/projects/bitcoin-is-complex.webp',
+		imgAlt: 'Bitcoin Is Complex landing page with a large circular artwork next to the introduction',
+		stack: ['HTML', 'CSS', 'JavaScript'],
+		description:
+			'A small interactive essay from my CS50 days. It looks at Bitcoin through mathematics, physics, computer science, biology, economics and monetary history, because each field explains a different part of why it works.',
+		links: ['https://bitcoin-is-complex.com', 'https://github.com/devtimnbr/bitcoin-is-complex'],
+	},
+]
+
+/** Smaller open-source tools, listed without screenshots. */
+export const smallProjects = [
+	{
+		title: 'siom',
+		description: 'Sharp-based microservice that resizes images on the fly and converts them to WebP.',
+		stack: 'Node.js, Sharp, Docker',
+		href: 'https://github.com/devtimnbr/siom',
+	},
+	{
+		title: 'cloudflare-formdata-mailer',
+		description: 'Cloudflare Worker that turns a form submission into an email.',
+		stack: 'Cloudflare Workers, TypeScript',
+		href: 'https://github.com/devtimnbr/cloudflare-formdata-mailer',
+	},
+	{
+		title: 'race-fuel-calculator',
+		description: 'How much fuel do I need for this sim race? An afternoon PWA that answers exactly that.',
+		stack: 'SvelteKit, Tailwind, PWA',
+		href: 'https://race-fuel-calculator.pages.dev',
+	},
+	{
+		title: 'crypto-dca-bot',
+		description: 'Scheduled dollar-cost averaging buys on crypto exchanges via the CCXT library.',
+		stack: 'TypeScript, CCXT, Docker',
+		href: 'https://github.com/devtimnbr/crypto-dca-bot',
+	},
+]

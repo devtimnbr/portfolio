@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/BlogPostLayout.astro
 title: "The Dark Side of Central Bank Digital Currencies (CBDCs): Threats to Society's Freedom and Stability"
 description: "A digital currency issued by a central bank could make money easier to use. It could also make financial rules easier to enforce, which raises hard questions about privacy, access, and control."
 author: 'Tim Neubauer'

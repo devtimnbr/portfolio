@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/BlogPostLayout.astro
 title: "Working with forms with vanilla JavaScript"
 description: "Read form values, send them with fetch, and handle a submission in an Express route using the browser's FormData API."
 author: "Tim Neubauer"
