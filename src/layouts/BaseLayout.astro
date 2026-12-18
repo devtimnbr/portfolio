@@ -4,6 +4,7 @@ import '@fontsource-variable/geist-mono'
 import '@fontsource/instrument-serif/latin-400-italic.css'
 import '../styles.css'
 import { ClientRouter } from 'astro:transitions'
+import { ConsentScript, ConsentBanner, ConsentDialog } from 'c15t/astro/components'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import CommandPalette from '../components/CommandPalette.astro'
@@ -70,6 +71,7 @@ const ogImage = new URL(image, Astro.site)
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:creator" content="@_tndev" />
 
+		<ConsentScript />
 		<ClientRouter />
 	</head>
 	<body class="bg-ink font-sans text-fg">
@@ -83,5 +85,7 @@ const ogImage = new URL(image, Astro.site)
 		<main id="main"><slot /></main>
 		<Footer />
 		<CommandPalette />
+		<ConsentBanner />
+		<ConsentDialog />
 	</body>
 </html>

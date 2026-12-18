@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components'
 import { socials } from '../constants/socials'
 import LocalTime from './LocalTime.astro'
+import { ConsentDialogLink } from 'c15t/astro/components'
 
 // Cloudflare Pages exposes branch and commit at build time.
 const branch = process.env.CF_PAGES_BRANCH ?? 'local'
@@ -45,7 +46,10 @@ const year = new Date().getFullYear()
 			</ul>
 		</div>
 		<div class="mt-12 flex flex-col gap-2 border-t border-line pt-6 font-mono text-xs text-muted sm:flex-row sm:justify-between">
-			<p>© {year} Tim Neubauer · Greifswald, Germany</p>
+			<p>
+				© {year} Tim Neubauer · Greifswald, Germany ·
+				<ConsentDialogLink as="a" class="link-underline cursor-pointer">Privacy settings</ConsentDialogLink>
+			</p>
 			<p>
 				Built with <a class="link-underline" href="/blog/astro-4-to-7/">Astro {astroVersion}</a>, hosted on Cloudflare.
 			</p>
