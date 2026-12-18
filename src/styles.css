@@ -255,6 +255,70 @@
 			opacity: 1;
 		}
 	}
+
+	/* ---------- before/after slider ----------
+	   Without JavaScript both images are shown one after the other.
+	   The script in BlogPostLayout adds .is-ready and a range input. */
+	.before-after figcaption {
+		@apply mt-3 font-mono text-xs text-muted;
+	}
+
+	.ba-stage {
+		@apply grid gap-4;
+	}
+
+	.prose-tn .ba-stage img {
+		@apply block h-auto w-full;
+	}
+
+	.ba-label {
+		@apply hidden;
+	}
+
+	.before-after.is-ready .ba-stage {
+		@apply relative block gap-0 overflow-hidden rounded-xl border border-line select-none;
+		--pos: 50%;
+	}
+
+	.prose-tn .before-after.is-ready img {
+		@apply rounded-none border-0;
+	}
+
+	.before-after.is-ready .ba-before {
+		@apply absolute inset-0;
+		clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+	}
+
+	.before-after.is-ready .ba-stage::after {
+		content: '';
+		@apply pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-accent;
+		left: var(--pos);
+	}
+
+	.ba-handle {
+		@apply pointer-events-none absolute top-1/2 z-10 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent font-mono text-sm text-ink shadow-lg;
+		left: var(--pos);
+	}
+
+	.before-after.is-ready .ba-label {
+		@apply pointer-events-none absolute top-3 z-10 block rounded-md border border-line-strong bg-ink/80 px-2 py-1 font-mono text-[0.7rem] tracking-wider text-fg-2 uppercase;
+	}
+
+	.ba-label-before {
+		@apply left-3;
+	}
+
+	.ba-label-after {
+		@apply right-3;
+	}
+
+	.ba-range {
+		@apply absolute inset-0 z-20 m-0 h-full w-full cursor-ew-resize opacity-0;
+	}
+
+	.before-after.is-ready:has(.ba-range:focus-visible) .ba-handle {
+		@apply ring-2 ring-fg ring-offset-2 ring-offset-ink;
+	}
 }
 
 @layer components {
