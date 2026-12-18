@@ -125,7 +125,7 @@ files = [
 
 ## A Container as a Nix Module
 
-Not everything I run is packaged in nixpkgs. My [crypto-dca-bot](https://github.com/devtimnbr/crypto-dca-bot), for example, has been published as a container image on GitHub's registry since [its v2 last November](/blog/dca-bot-v2/). NixOS can run containers declaratively, so the bot gets a module like everything else:
+Not everything I run is packaged in nixpkgs. My [crypto-dca-bot](https://github.com/devtimnbr/crypto-dca-bot), for example, has been published as a container image on GitHub's registry since [its v2 last November](/blog/crypto-dca-bot/). NixOS can run containers declaratively, so the bot gets a module like everything else:
 
 ```nix
 flake.modules.nixos.dca-bot = { config, ... }: {
