@@ -4,11 +4,13 @@ import { formatDate, readingTime, type Post } from '../lib/blog'
 
 interface Props {
 	posts: Post[]
+	/** Closing line under the last post. Off for stacked lists, such as the year groups on /blog. */
+	borderBottom?: boolean
 }
-const { posts } = Astro.props
+const { posts, borderBottom = true } = Astro.props
 ---
 
-<ul class="border-b border-line">
+<ul class:list={[borderBottom && 'border-b border-line']}>
 	{
 		posts.map((post) => (
 			<li class="border-t border-line">

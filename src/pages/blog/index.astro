@@ -30,10 +30,13 @@ const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))]
 
 		<div class="mt-20 space-y-16">
 			{
-				years.map((year) => (
+				years.map((year, i) => (
 					<div class="grid gap-6 lg:grid-cols-[8rem_1fr]">
 						<h2 class="font-mono text-sm text-accent lg:pt-7">{year}</h2>
-						<PostList posts={posts.filter((p) => p.data.date.getUTCFullYear() === year)} />
+						<PostList
+							posts={posts.filter((p) => p.data.date.getUTCFullYear() === year)}
+							borderBottom={i === years.length - 1}
+						/>
 					</div>
 				))
 			}
