@@ -51,13 +51,13 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'Bitcoin Is Complex',
-		label: 'Essay',
-		year: '2023',
+		label: 'Essay, relaunched',
+		year: '2023 / 2026',
 		img: bitcoinIsComplex,
-		imgAlt: 'Bitcoin Is Complex landing page with a large circular artwork next to the introduction',
-		stack: ['HTML', 'CSS', 'JavaScript'],
+		imgAlt: 'Bitcoin Is Complex homepage: the headline "Bitcoin is complex." next to a circular rabbit-hole artwork, with 6 chapters, about 13 minutes reading time and the 21M supply cap',
+		stack: ['Astro 7', 'Tailwind CSS 4', 'TypeScript'],
 		description:
-			'A small interactive essay from my CS50 days. It looks at Bitcoin through mathematics, physics, computer science, biology, economics and monetary history, because each field explains a different part of why it works.',
+			'A short, free introduction to why Bitcoin works the way it does. Six chapters look at it through money history, economics, mathematics, computer science, physics and biology, about 13 minutes in total. It began as my CS50 project; the relaunch took it from Astro 3 to Astro 7 with a new design, tighter texts, a table of contents per chapter and reading progress.',
 		links: ['https://bitcoin-is-complex.com', 'https://github.com/devtimnbr/bitcoin-is-complex'],
 	},
 ]
