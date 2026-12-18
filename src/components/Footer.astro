@@ -4,9 +4,9 @@ import { socials } from '../constants/socials'
 import LocalTime from './LocalTime.astro'
 import { ConsentDialogLink } from 'c15t/astro/components'
 
-// Cloudflare Pages exposes branch and commit at build time.
-const branch = process.env.CF_PAGES_BRANCH ?? 'local'
-const commit = (process.env.CF_PAGES_COMMIT_SHA ?? 'dev').slice(0, 7)
+// Workers Builds (and Pages, for the old setup) expose branch and commit at build time.
+const branch = process.env.WORKERS_CI_BRANCH ?? process.env.CF_PAGES_BRANCH ?? 'local'
+const commit = (process.env.WORKERS_CI_COMMIT_SHA ?? process.env.CF_PAGES_COMMIT_SHA ?? 'dev').slice(0, 7)
 const astroVersion = Astro.generator.replace(/^Astro v?/, '')
 
 const links = [
