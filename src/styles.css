@@ -285,3 +285,8 @@
 		}
 	}
 }
+
+/* c15t: the banner hides its "Secured by" tag via hideBranding. The dialog takes no such prop (branding comes from the backend's /init), so hide its tag here. */
+[data-testid='consent-dialog-branding'] {
+	display: none !important;
+}
