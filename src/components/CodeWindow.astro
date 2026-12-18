@@ -8,6 +8,7 @@ const v = 'text-syn-variable'
 const s = 'text-syn-string'
 const c = 'text-syn-comment italic'
 const slug = (title: string) => title.toLowerCase().replace(/\s+/g, '-')
+const projectLinks = Object.fromEntries(projects.map((p) => [slug(p.title), p.links[0]]))
 ---
 
 <div class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line font-mono text-[0.8rem] leading-[1.75] sm:text-sm lg:grid-cols-[1.35fr_1fr]">
@@ -29,13 +30,18 @@ const slug = (title: string) => title.toLowerCase().replace(/\s+/g, '-')
 		</div>
 	</div>
 
-	<!-- terminal -->
-	<div class="min-w-0 bg-ink-2" aria-label="Terminal">
+	<!-- terminal: type "help" -->
+	<div class="flex min-w-0 flex-col bg-ink-2" data-terminal data-projects={JSON.stringify(projectLinks)}>
 		<div class="flex items-center justify-between border-b border-line px-4 py-2.5 text-xs text-muted">
 			<span>zsh — ~/tim</span>
-			<span class="hidden sm:inline">⌥⌘T</span>
+			<span class="hidden sm:inline">try: help</span>
 		</div>
-		<div class="space-y-1 px-4 py-4 text-fg-2">
+		<div
+			class="max-h-[19rem] flex-1 cursor-text space-y-1 overflow-y-auto px-4 py-4 text-fg-2"
+			data-terminal-screen
+			role="log"
+			aria-live="polite"
+			aria-label="Terminal output">
 			<p class="type-line [animation-delay:300ms]"><span class="text-accent">❯</span> whoami</p>
 			<p class="type-line [animation-delay:600ms]">tim neubauer</p>
 			<p class="type-line pt-2 [animation-delay:1100ms]"><span class="text-accent">❯</span> ls projects/</p>
@@ -44,11 +50,195 @@ const slug = (title: string) => title.toLowerCase().replace(/\s+/g, '-')
 			</p>
 			<p class="type-line pt-2 [animation-delay:1900ms]"><span class="text-accent">❯</span> cat now.txt</p>
 			<p class="type-line [animation-delay:2200ms]">running Ahoi Web, dealing cards on Filz</p>
-			<p class="type-line pt-2 [animation-delay:2600ms]">
-				<span class="text-accent">❯</span> <span class="text-muted">press</span>{' '}
-				<kbd class="rounded border border-line-strong px-1.5 text-xs text-fg" data-shortcut-label>⌘K</kbd>{' '}
-				<span class="text-muted">to explore</span><span class="caret" aria-hidden="true"></span>
+			<p class="type-line pt-2 text-muted [animation-delay:2600ms]">
+				# your turn: type <span class="text-fg">help</span>, or press{' '}
+				<kbd class="rounded border border-line-strong px-1.5 text-xs text-fg" data-shortcut-label>⌘K</kbd>
 			</p>
+			<form class="type-line flex items-center gap-2 pt-1 [animation-delay:2600ms]" data-terminal-form>
+				<label for="terminal-input" class="text-accent">❯<span class="sr-only">Terminal command</span></label>
+				<input
+					id="terminal-input"
+					data-terminal-input
+					type="text"
+					autocomplete="off"
+					autocapitalize="off"
+					spellcheck="false"
+					enterkeyhint="send"
+					class="min-w-0 flex-1 bg-transparent text-fg caret-accent outline-none focus-visible:outline-none"
+				/>
+			</form>
 		</div>
 	</div>
 </div>
+
+<script>
+	type Line = { text: string; className?: string; html?: boolean }
+
+	const BOAT = [
+		'      |\\    ',
+		'      | \\   ',
+		'      |__\\  ',
+		'  \\_______/ ',
+	]
+
+	function setupTerminal() {
+		const root = document.querySelector<HTMLElement>('[data-terminal]')
+		if (!root || root.dataset.ready) return
+		root.dataset.ready = 'true'
+
+		const screen = root.querySelector<HTMLElement>('[data-terminal-screen]')!
+		const form = root.querySelector<HTMLFormElement>('[data-terminal-form]')!
+		const input = root.querySelector<HTMLInputElement>('[data-terminal-input]')!
+		const projects: Record<string, string> = JSON.parse(root.dataset.projects ?? '{}')
+		const history: string[] = []
+		let cursor = 0
+		let busy = false
+
+		const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+		const scroll = () => (screen.scrollTop = screen.scrollHeight)
+
+		function print(lines: (string | Line)[]) {
+			for (const line of lines) {
+				const l = typeof line === 'string' ? { text: line } : line
+				const p = document.createElement('p')
+				p.className = 'whitespace-pre-wrap ' + (l.className ?? '')
+				if (l.html) p.innerHTML = l.text
+				else p.textContent = l.text
+				screen.insertBefore(p, form)
+			}
+			scroll()
+		}
+
+		function echo(cmd: string) {
+			const p = document.createElement('p')
+			p.className = 'pt-2'
+			p.innerHTML = '<span class="text-accent">❯</span> '
+			p.append(document.createTextNode(cmd))
+			screen.insertBefore(p, form)
+		}
+
+		async function sail() {
+			const width = 26
+			const pre = document.createElement('pre')
+			pre.className = 'text-syn-variable leading-tight'
+			screen.insertBefore(pre, form)
+			const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+			for (let x = 0; x <= width; x += reduce ? width : 1) {
+				const pad = ' '.repeat(x)
+				const waves = '~^~'.repeat(14).slice(x % 3, x % 3 + width + 12)
+				pre.textContent = BOAT.map((row) => pad + row).join('\n') + '\n' + waves
+				scroll()
+				await sleep(55)
+			}
+			print([{ text: 'ahoi! ⚓ fair winds from Greifswald.', className: 'text-accent' }])
+		}
+
+		const commands: Record<string, (args: string[]) => void | Promise<void>> = {
+			help: () =>
+				print([
+					'available commands:',
+					'  whoami        who is this?',
+					'  ls            list projects',
+					'  open <name>   open a project, e.g. open filz',
+					'  cat now.txt   what I am up to',
+					'  contact       get in touch',
+					'  ahoi          set sail',
+					'  clear         clear the screen',
+					{ text: '  …and a few commands nobody documented.', className: 'text-muted' },
+				]),
+			whoami: () => print(['tim neubauer, senior full-stack engineer from Greifswald']),
+			ls: () =>
+				print([
+					{
+						text: Object.keys(projects)
+							.map((p) => `<span class="text-syn-variable">${p}/</span>`)
+							.join('  '),
+						html: true,
+					},
+				]),
+			cat: (args) =>
+				args[0] === 'now.txt'
+					? print(['running Ahoi Web, dealing cards on Filz'])
+					: print([`cat: ${args[0] ?? ''}: No such file or directory`]),
+			open: (args) => {
+				const name = (args[0] ?? '').replace(/\/$/, '')
+				const match = Object.keys(projects).find((p) => p === name || p.startsWith(name))
+				if (!name || !match) return print([`open: ${name || '<name>'}: not found. try "ls"`])
+				print([`opening ${match}…`])
+				window.open(projects[match], '_blank', 'noopener')
+			},
+			contact: () => {
+				print(['scrolling to _contact-me…'])
+				document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+			},
+			ahoi: sail,
+			sail: sail,
+			sudo: async (args) => {
+				if (args.join(' ') !== 'hire tim') return print(['visitor is not in the sudoers file. This incident will be reported.'])
+				print([{ text: '[sudo] password for visitor: ', className: 'text-muted' }])
+				const last = screen.querySelector('p:last-of-type')!
+				for (let i = 0; i < 8; i++) {
+					last.textContent += '•'
+					await sleep(90)
+				}
+				print([{ text: '✓ access granted. excellent choice.', className: 'text-syn-variable' }])
+				await sleep(700)
+				document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+				setTimeout(() => document.querySelector<HTMLInputElement>('#contact-form input[name="name"]')?.focus({ preventScroll: true }), 900)
+			},
+			rm: (args) =>
+				print([
+					args.includes('-rf')
+						? 'nice try. this site is static files on Cloudflare, there is nothing to delete here.'
+						: 'rm: permission denied',
+				]),
+			coffee: () => print([{ text: 'HTTP 418: I\u2019m a teapot ☕', className: 'text-syn-string' }]),
+			exit: () => print(['there is no escape. but there is a contact form.']),
+			echo: (args) => print([args.join(' ')]),
+			date: () => print([new Date().toString()]),
+			pwd: () => print(['/home/tim']),
+			clear: () => {
+				screen.querySelectorAll(':scope > :not(form)').forEach((n) => n.remove())
+			},
+		}
+
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault()
+			if (busy) return
+			const raw = input.value.trim()
+			input.value = ''
+			echo(raw)
+			if (!raw) return scroll()
+			history.push(raw)
+			cursor = history.length
+			const [name, ...args] = raw.split(/\s+/)
+			const command = commands[name.toLowerCase()]
+			busy = true
+			try {
+				if (command) await command(args)
+				else print([`zsh: command not found: ${name}. try "help"`])
+			} finally {
+				busy = false
+				scroll()
+			}
+		})
+
+		input.addEventListener('keydown', (e) => {
+			if (e.key === 'ArrowUp' && cursor > 0) {
+				e.preventDefault()
+				input.value = history[--cursor]
+			} else if (e.key === 'ArrowDown') {
+				e.preventDefault()
+				cursor = Math.min(cursor + 1, history.length)
+				input.value = history[cursor] ?? ''
+			}
+		})
+
+		// Clicking anywhere in the terminal focuses the prompt, without stealing text selection.
+		screen.addEventListener('click', () => {
+			if (!window.getSelection()?.toString()) input.focus({ preventScroll: true })
+		})
+	}
+
+	document.addEventListener('astro:page-load', setupTerminal)
+</script>
