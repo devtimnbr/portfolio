@@ -10,7 +10,7 @@ tags: ['nix', 'neovim', 'nixvim', 'dotfiles']
 draft: false
 ---
 
-A year ago I wrote about [putting my setup into a dotfiles repo](/blog/dotfiles-one-script-setup/). At the end I listed what still bothered me: files were copied instead of linked, nothing was pinned, and the script described steps instead of a result.
+My setup used to live in a [dotfiles repo](https://github.com/devtimnbr/dotfiles) with an install script for macOS. It did the job, but it had the usual weaknesses: the config files were copied instead of linked, nothing was pinned, and the script described the steps to a setup, not the setup itself.
 
 The editor was the worst case. A Neovim config is not only Lua files. It also needs the right language servers, formatters, linters and Treesitter parsers, and with my old setup those came from Homebrew, npm and the plugin manager, each at whatever version was current that day.
 

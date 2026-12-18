@@ -125,7 +125,7 @@ files = [
 
 ## A Container as a Nix Module
 
-Not everything I run is packaged in nixpkgs. My [crypto-dca-bot](https://github.com/devtimnbr/crypto-dca-bot), for example, has been published as a container image on GitHub's registry since its v2 last November. NixOS can run containers declaratively, so the bot gets a module like everything else:
+Not everything I run is packaged in nixpkgs. My [crypto-dca-bot](https://github.com/devtimnbr/crypto-dca-bot), for example, has been published as a container image on GitHub's registry since [its v2 last November](/blog/dca-bot-v2/). NixOS can run containers declaratively, so the bot gets a module like everything else:
 
 ```nix
 flake.modules.nixos.dca-bot = { config, ... }: {
@@ -162,4 +162,4 @@ Still, the idea is visible: the shell, its history and the tools I want are defi
 - **One module per file pays off immediately.** With import-tree, a new file is picked up automatically. Moving things between folders, splitting modules or deleting them never touches a central list.
 - **Write down the install commands.** The flake describes the result, but the nixos-anywhere call and its flags are something you need exactly once and then forget.
 
-A year and a half ago I wrote that I wanted to describe what a machine should look like instead of the steps to get there. This is that, for the server at least. The Mac is next.
+My old dotfiles repo described the steps to a setup. This flake describes what a machine should look like, and Nix takes care of the steps. That works now, for the server at least. The Mac is next.
