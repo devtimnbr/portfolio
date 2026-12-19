@@ -4,8 +4,8 @@ description: 'How the contact form on ahoiweb.de sends mail from a Cloudflare Wo
 metaTitle: 'Contact Form Without a Form Service: Cloudflare Workers + JMAP'
 metaDescription: 'A contact form that sends mail from a Cloudflare Worker through my own mail server via JMAP: origin checks, honeypot, rate limits, no JavaScript needed.'
 author: 'Tim Neubauer'
-date: '2026-11-08'
-block: 975056
+date: '2026-10-18'
+block: 971992
 img: '/blog/contact-form-without-a-form-service.webp'
 imgAlt: 'Title graphic: "A contact form without a form service."'
 tags: ['cloudflare', 'astro', 'email', 'security']

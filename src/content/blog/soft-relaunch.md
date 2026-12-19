@@ -3,8 +3,8 @@ title: 'A Soft Relaunch: What Changed on This Site, and What Stayed'
 description: 'New design, new projects, eight new posts, and a contact form that works again. A walk through the relaunch of timneubauer.dev, from the red build that started it to the terminal in the hero.'
 metaDescription: 'What changed in the relaunch of timneubauer.dev: a new design, new projects, eight new posts and a contact form that works again. With a before/after slider.'
 author: 'Tim Neubauer'
-date: '2026-12-18'
-block: 980694
+date: '2026-12-19'
+block: 980790
 img: '/blog/soft-relaunch.webp'
 imgAlt: 'Title graphic: "A soft relaunch: new look, same URLs."'
 tags: ['astro', 'cloudflare', 'design']
