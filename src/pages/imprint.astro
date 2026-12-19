@@ -1,0 +1,40 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro'
+import { legal } from '../constants/socials'
+---
+
+<LegalLayout
+	title="Imprint"
+	germanTitle="Impressum"
+	label="_imprint"
+	description="Legal notice for timneubauer.dev: provider, contact and responsibility for content."
+	noindex>
+	<h2>Provider</h2>
+	<p>
+		Information pursuant to § 5 DDG (Digitale-Dienste-Gesetz):
+	</p>
+	<p>
+		{legal.name}<br />
+		{legal.street}<br />
+		{legal.city}<br />
+		{legal.country}
+	</p>
+
+	<h2>Contact</h2>
+	<p>
+		Email: <a href={`mailto:${legal.email}`}>{legal.email}</a><br />
+		Contact form: <a href="/#contact">timneubauer.dev/#contact</a>
+	</p>
+
+	<h2>Responsible for content</h2>
+	<p>
+		Responsible for editorial content pursuant to § 18 (2) MStV (Medienstaatsvertrag):<br />
+		{legal.name}, {legal.street}, {legal.city}
+	</p>
+
+	<h2>Links to other websites</h2>
+	<p>
+		This site links to websites of other providers. I checked them when I set the links, but I have no influence on their
+		content and am not responsible for it. If I learn that a linked page breaks the law, I will remove the link.
+	</p>
+</LegalLayout>

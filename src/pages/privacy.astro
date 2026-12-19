@@ -1,0 +1,116 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro'
+import { ConsentDialogLink } from 'c15t/astro/components'
+import { legal } from '../constants/socials'
+---
+
+<LegalLayout
+	title="Privacy Policy"
+	germanTitle="Datenschutzerklärung"
+	label="_privacy"
+	description="What data timneubauer.dev processes, why, for how long and what rights you have: hosting, contact form, consent and self-hosted statistics.">
+	<p>
+		This page explains which personal data this website processes, for what purpose and on what legal basis. The short
+		version: the site has no ads, no tracking across sites and no third-party embeds. Statistics only run if you allow
+		them.
+	</p>
+
+	<h2 id="controller">Controller</h2>
+	<p>
+		{legal.name}<br />
+		{legal.street}<br />
+		{legal.city}<br />
+		{legal.country}<br />
+		Email: <a href={`mailto:${legal.email}`}>{legal.email}</a>
+	</p>
+
+	<h2 id="hosting">Hosting and server logs</h2>
+	<p>
+		This website runs on Cloudflare Workers, a service of Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107,
+		USA. When you open a page, your browser sends technical data that is needed to deliver it: your IP address, the page
+		requested, date and time, referrer, and browser and operating system (user agent). Cloudflare also uses this data to
+		protect the site against attacks and abuse.
+	</p>
+	<p>
+		Requests that run code on the server (only the contact form) are logged in Cloudflare Workers Logs to find errors.
+		These logs are deleted automatically after at most 7 days.
+	</p>
+	<p>
+		Cloudflare may process data in the USA. Cloudflare, Inc. is certified under the EU-U.S. Data Privacy Framework, and
+		processing is governed by Cloudflare's data processing addendum. Legal basis: Art. 6 (1) (f) GDPR. My legitimate
+		interest is delivering the website securely and reliably.
+	</p>
+
+	<h2 id="contact">Contact form and email</h2>
+	<p>
+		If you use the contact form, I process your name, your email address and your message to answer you. The form sends
+		them via Cloudflare Email Service to my mailbox. Emails to {legal.email} are forwarded to the same mailbox by
+		Cloudflare Email Routing. The mailbox is hosted by Google (Gmail), Google Ireland Limited, Gordon House, Barrow Street,
+		Dublin 4, Ireland.
+	</p>
+	<p>
+		To prevent spam, the form is limited to a few messages per minute per IP address. Your IP address is only used for
+		this check and is not stored with your message.
+	</p>
+	<p>
+		Legal basis: Art. 6 (1) (b) GDPR if your message is about a possible project or contract, otherwise Art. 6 (1) (f)
+		GDPR (my interest in answering enquiries). I delete messages when the conversation is finished, unless statutory
+		retention periods apply, for example for business letters.
+	</p>
+
+	<h2 id="consent">Cookies and consent</h2>
+	<p>
+		When you first visit, a banner asks whether you allow statistics. Your choice is stored in your browser in two
+		cookies (<code>c15t</code> and <code>c15t-vendors</code>, valid for one year) and in local storage, together with a
+		random ID. To document your consent, the choice, the random ID and the time are also stored on my consent server.
+		That server runs the open-source software c15t on a server rented from prohosting24 in Frankfurt am Main, Germany.
+		Every page load asks this server for the current consent settings, which transmits your IP address to it.
+	</p>
+	<p>
+		Legal basis: Art. 6 (1) (c) GDPR in conjunction with Art. 7 (1) GDPR (proof of consent) and § 25 (2) TDDDG (storage
+		that is strictly necessary). You can change or withdraw your choice at any time:
+		<ConsentDialogLink as="a" class="cursor-pointer">open privacy settings</ConsentDialogLink>.
+	</p>
+
+	<h2 id="statistics">Statistics with Rybbit</h2>
+	<p>
+		Only if you allow statistics, the site loads Rybbit, an open-source analytics tool that I run myself on the same
+		server in Frankfurt am Main. Rybbit records which pages are visited: page address and title, referrer, screen size,
+		browser language and the time. From your IP address and user agent it derives browser, operating system, device
+		type and approximate location (country, region, city). To recognise repeat visits, Rybbit stores a random visitor ID
+		in your browser's local storage. The data stays on my server and is not shared with anyone.
+	</p>
+	<p>
+		Legal basis: your consent, Art. 6 (1) (a) GDPR and § 25 (1) TDDDG. If you withdraw consent, Rybbit is no longer
+		loaded; withdrawal does not affect processing before it. Statistics are deleted after 24 months at the latest.
+	</p>
+
+	<h2 id="fonts">Fonts and external links</h2>
+	<p>
+		All fonts are served from this website. No content is loaded from Google Fonts or other third parties. Links to
+		other sites such as GitHub or X only transfer data to them when you click them.
+	</p>
+
+	<h2 id="rights">Your rights</h2>
+	<p>You have the right to:</p>
+	<ul>
+		<li>access the personal data I hold about you (Art. 15 GDPR),</li>
+		<li>have it corrected (Art. 16 GDPR) or deleted (Art. 17 GDPR),</li>
+		<li>restrict its processing (Art. 18 GDPR),</li>
+		<li>receive it in a portable format (Art. 20 GDPR),</li>
+		<li>
+			object to processing based on Art. 6 (1) (f) GDPR on grounds relating to your particular situation (Art. 21
+			GDPR),
+		</li>
+		<li>withdraw consent at any time with effect for the future (Art. 7 (3) GDPR).</li>
+	</ul>
+	<p>
+		To use these rights, write to <a href={`mailto:${legal.email}`}>{legal.email}</a>. You can also lodge a complaint with
+		a data protection supervisory authority, for example the one responsible for me: Der Landesbeauftragte für
+		Datenschutz und Informationsfreiheit Mecklenburg-Vorpommern.
+	</p>
+	<p>
+		You are not obliged to provide personal data. Without your name, email address and message I cannot answer a contact
+		request. No automated decision-making or profiling takes place.
+	</p>
+</LegalLayout>

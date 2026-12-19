@@ -11,3 +11,14 @@ export const site = {
 	description:
 		'Senior full-stack engineer in Greifswald, Germany. I build websites, web apps and APIs with TypeScript, Astro and Svelte, and keep them running.',
 }
+
+/** Provider details for the imprint and the privacy policy. */
+export const legal = {
+	name: 'Tim Neubauer',
+	street: 'Großer Ring 38',
+	city: '17121 Groß Zastrow',
+	country: 'Germany',
+	email: 'hello@timneubauer.dev',
+	/** Last content change of /imprint and /privacy. */
+	updated: new Date('2026-12-19'),
+}

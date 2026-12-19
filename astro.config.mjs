@@ -16,10 +16,13 @@ const C15T_PACKAGES = ['c15t', /^@c15t\//]
 export default defineConfig({
 	site: 'https://timneubauer.dev',
 	trailingSlash: 'ignore',
+	// German visitors often type the German names.
+	redirects: { '/impressum': '/imprint/', '/datenschutz': '/privacy/' },
 	devToolbar: { enabled: false },
 	integrations: [
 		icon(),
-		sitemap(),
+		// The imprint is noindex, so it stays out of the sitemap too.
+		sitemap({ filter: (page) => !page.endsWith('/imprint/') }),
 		// Svelte only renders c15t's preference dialog, loaded when a visitor opens it.
 		svelte(),
 		c15t({
@@ -33,8 +36,7 @@ export default defineConfig({
 					category: 'measurement',
 					description: 'Privacy-friendly visitor statistics with Rybbit, self-hosted at analytics.ahoiweb.de.',
 					homepageUrl: 'https://timneubauer.dev',
-					// TODO: the site has no privacy page yet. Must exist before this goes live.
-					privacyPolicyUrl: '/privacy',
+					privacyPolicyUrl: '/privacy/',
 				},
 			],
 			presentation: { prompt: { variant: 'bar', position: 'bottom' } },
