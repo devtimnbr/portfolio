@@ -9,12 +9,6 @@ interface Env {
 const MAX = { name: 200, email: 320, message: 10_000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Other sites allowed to post here cross-origin. Today: the current Pages site on main, until the relaunch moves to this Worker.
-const CORS_ORIGINS = new Set([
-  "https://timneubauer.dev",
-  "https://www.timneubauer.dev",
-]);
-
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
@@ -24,35 +18,18 @@ export default {
 } satisfies ExportedHandler<Env>;
 
 async function handleContact(request: Request, env: Env): Promise<Response> {
-  const origin = request.headers.get("origin");
-  const cors: Record<string, string> =
-    origin && CORS_ORIGINS.has(origin)
-      ? { "Access-Control-Allow-Origin": origin, Vary: "Origin" }
-      : {};
-
-  if (request.method === "OPTIONS" && cors["Access-Control-Allow-Origin"])
-    return new Response(null, {
-      status: 204,
-      headers: {
-        ...cors,
-        "Access-Control-Allow-Methods": "POST",
-        "Access-Control-Allow-Headers": "Accept, Content-Type",
-        "Access-Control-Max-Age": "86400",
-      },
-    });
   if (request.method !== "POST")
     return new Response("Method not allowed", {
       status: 405,
       headers: { Allow: "POST" },
     });
 
-  // Plain form posts (no JavaScript) get a redirect back to the form; fetch() calls and cross-origin posts get JSON.
+  // Plain form posts (no JavaScript) get a redirect back to the form; fetch() calls get JSON.
   const wantsJson =
-    (request.headers.get("accept")?.includes("application/json") ?? false) ||
-    "Access-Control-Allow-Origin" in cors;
+    request.headers.get("accept")?.includes("application/json") ?? false;
   const reply = (ok: boolean, status: number, error?: string) =>
     wantsJson
-      ? Response.json(ok ? { ok } : { ok, error }, { status, headers: cors })
+      ? Response.json(ok ? { ok } : { ok, error }, { status })
       : Response.redirect(
           new URL(
             `/?contact=${ok ? "sent" : "error"}#contact`,
