@@ -5,22 +5,22 @@ import { legal } from '../constants/socials'
 
 interface Props {
 	title: string
-	/** German legal term, shown next to the title, e.g. "Impressum". */
-	germanTitle: string
+	/** Heading, split into a plain part and a serif accent, e.g. ['Privacy', 'policy.']. */
+	heading: [string, string]
 	/** Editor-style label above the heading, e.g. "_imprint". */
 	label: string
 	description: string
 	noindex?: boolean
 }
 
-const { title, germanTitle, label, description, noindex = false } = Astro.props
+const { title, heading, label, description, noindex = false } = Astro.props
 ---
 
-<BaseLayout title={`${title} (${germanTitle}) | ${legal.name}`} shareTitle={title} description={description} noindex={noindex}>
+<BaseLayout title={`${title} | ${legal.name}`} shareTitle={title} description={description} noindex={noindex}>
 	<section class="container-x pt-32 pb-8 sm:pt-40">
 		<p class="font-mono text-xs"><span class="text-accent">§</span> <span class="text-fg">{label}</span></p>
 		<h1 class="display mt-8 text-[clamp(2.6rem,7vw,5.5rem)]">
-			{title} <span class="serif-accent">{germanTitle}.</span>
+			{heading[0]} <span class="serif-accent">{heading[1]}</span>
 		</h1>
 		<p class="mt-6 font-mono text-xs text-muted">Last updated {formatDate(legal.updated)}</p>
 		<div class="prose-tn mt-14 max-w-[44rem]">
