@@ -18,9 +18,11 @@ export interface Project {
 	note?: string
 	/** Full-width card. The first and the last project are always full width. */
 	featured?: boolean
+	/** Kept in the data but left off the site. Remove the flag to show the project again. */
+	hidden?: boolean
 }
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
 	{
 		title: 'Ahoi Web',
 		label: 'My studio',
@@ -44,6 +46,7 @@ export const projects: Project[] = [
 		links: [],
 		note: 'Not on the App Store or Google Play. I only use it privately.',
 		featured: true,
+		hidden: true,
 	},
 	{
 		title: 'Filz',
@@ -79,6 +82,9 @@ export const projects: Project[] = [
 		links: ['https://bitcoin-is-complex.com', 'https://github.com/devtimnbr/bitcoin-is-complex'],
 	},
 ]
+
+/** Projects on the site. Cards, their numbering and the terminal ("ls", "open") all read this list. */
+export const projects = allProjects.filter((p) => !p.hidden)
 
 /** Smaller open-source tools, listed without screenshots. */
 export const smallProjects = [
