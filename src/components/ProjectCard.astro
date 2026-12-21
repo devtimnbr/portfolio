@@ -5,7 +5,7 @@ import type { Project } from '../data/projects'
 
 type Props = Project & { index: number; featured?: boolean }
 
-const { links, img, title, stack, description, label, year, index, featured } = Astro.props
+const { links, note, img, title, stack, description, label, year, index, featured } = Astro.props
 
 const linkMeta = (href: string) => {
 	if (href.startsWith('/')) return { icon: 'akar-icons:book', text: 'Read the write-up' }
@@ -13,13 +13,16 @@ const linkMeta = (href: string) => {
 	return { icon: 'akar-icons:arrow-up-right', text: new URL(href).hostname.replace(/^www\./, '') }
 }
 const primary = links[0]
+// Projects without a public URL render the same card without links.
+const Frame = primary ? 'a' : 'div'
+const Title = primary ? 'a' : 'span'
 ---
 
 <article class:list={['group flex flex-col', featured && 'lg:col-span-2']}>
-	<a
+	<Frame
 		href={primary}
 		class="relative block overflow-hidden rounded-2xl border border-line bg-ink-2"
-		tabindex="-1"
+		tabindex={primary ? '-1' : undefined}
 		aria-hidden="true">
 		<Image
 			src={img}
@@ -31,11 +34,14 @@ const primary = links[0]
 				featured ? 'aspect-[16/9] lg:aspect-[21/9]' : 'aspect-[16/10]',
 			]}
 		/>
-		<span
-			class="absolute top-4 right-4 grid h-10 w-10 place-items-center rounded-full bg-fg text-ink opacity-0 transition-all duration-500 ease-out-quint group-hover:opacity-100 group-hover:rotate-0 -rotate-45">
-			<Icon name="akar-icons:arrow-up-right" class="h-4 w-4" />
-		</span>
-	</a>
+		{
+			primary && (
+				<span class="absolute top-4 right-4 grid h-10 w-10 place-items-center rounded-full bg-fg text-ink opacity-0 transition-all duration-500 ease-out-quint group-hover:opacity-100 group-hover:rotate-0 -rotate-45">
+					<Icon name="akar-icons:arrow-up-right" class="h-4 w-4" />
+				</span>
+			)
+		}
+	</Frame>
 
 	<div class:list={['mt-6 grid gap-x-10 gap-y-4', featured && 'lg:grid-cols-[1fr_1.4fr]']}>
 		<div>
@@ -46,7 +52,7 @@ const primary = links[0]
 				<span>{year}</span>
 			</p>
 			<h3 class="mt-3 text-2xl font-medium tracking-[-0.03em] sm:text-3xl">
-				<a href={primary} class="transition-colors hover:text-accent">{title}</a>
+				<Title href={primary} class:list={[primary && 'transition-colors hover:text-accent']}>{title}</Title>
 			</h3>
 			<ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
 				{
@@ -58,19 +64,31 @@ const primary = links[0]
 		</div>
 		<div>
 			<p class="leading-relaxed text-fg-2">{description}</p>
-			<div class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-				{
-					links.map((href) => {
-						const meta = linkMeta(href)
-						return (
-							<a href={href} class="flex items-center gap-2 text-sm text-fg transition-colors hover:text-accent" rel="noopener">
-								<Icon name={meta.icon} class="h-4 w-4" aria-hidden="true" />
-								<span class="link-underline">{meta.text}</span>
-							</a>
-						)
-					})
-				}
-			</div>
+			{
+				note && (
+					<p class="mt-5 flex items-start gap-2 text-sm text-fg">
+						<Icon name="akar-icons:lock-on" class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+						{note}
+					</p>
+				)
+			}
+			{
+				links.length > 0 && (
+					<div class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+						{
+							links.map((href) => {
+								const meta = linkMeta(href)
+								return (
+									<a href={href} class="flex items-center gap-2 text-sm text-fg transition-colors hover:text-accent" rel="noopener">
+										<Icon name={meta.icon} class="h-4 w-4" aria-hidden="true" />
+										<span class="link-underline">{meta.text}</span>
+									</a>
+								)
+							})
+						}
+					</div>
+				)
+			}
 		</div>
 	</div>
 </article>

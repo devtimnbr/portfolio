@@ -3,6 +3,7 @@ import ahoiweb from '../assets/projects/ahoiweb.webp'
 import filz from '../assets/projects/filz.webp'
 import coinfeedpro from '../assets/projects/coinfeedpro.webp'
 import bitcoinIsComplex from '../assets/projects/bitcoin-is-complex.webp'
+import zaehlApp from '../assets/projects/zaehl-app.webp'
 
 export interface Project {
 	title: string
@@ -13,6 +14,10 @@ export interface Project {
 	stack: string[]
 	description: string
 	links: string[]
+	/** Shown instead of links when a project has no public URL. */
+	note?: string
+	/** Full-width card. The first and the last project are always full width. */
+	featured?: boolean
 }
 
 export const projects: Project[] = [
@@ -26,6 +31,19 @@ export const projects: Project[] = [
 		description:
 			'Ahoi Web is how I work with clients: websites, web apps and APIs for small businesses and freelancers, from the first call to hosting after launch. The site is static Astro on Cloudflare Workers with a hand-drawn SVG harbour, self-hosted fonts and analytics that only run after consent. The contact form delivers mail server-side, is rate-limited at the edge and works without JavaScript.',
 		links: ['https://dev.ahoiweb.de'],
+	},
+	{
+		title: 'Zähl-App',
+		label: 'Private app',
+		year: '2026',
+		img: zaehlApp,
+		imgAlt: 'Four screens of the Zähl-App: the start screen in light mode, a result of 363 vials with a dot on every cap, the correction mode with "Punkt hinzugefügt", and the review of an uncertain hit at 350 % zoom in light mode',
+		stack: ['Expo', 'React Native', 'ONNX Runtime', 'Hono', 'SQLite', 'PyTorch'],
+		description:
+			'A phone app that counts objects in a photo, starting with vials seen from above. It marks every vial it finds with a dot, and a correction mode with a loupe adds or removes dots and walks through uncertain hits. Counting runs on the phone with a YOLOX-Nano model, no connection needed. Corrections go to my server, which retrains and only releases a model that counts better on a fixed test set, signed with Ed25519 and loaded without a store update. In cross-validation on eight photos with 49 to 363 vials it is off by 0.38 vials on average.',
+		links: [],
+		note: 'Not on the App Store or Google Play. I only use it privately.',
+		featured: true,
 	},
 	{
 		title: 'Filz',

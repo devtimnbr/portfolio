@@ -7,8 +7,13 @@ const k = 'text-syn-keyword'
 const v = 'text-syn-variable'
 const s = 'text-syn-string'
 const c = 'text-syn-comment italic'
-const slug = (title: string) => title.toLowerCase().replace(/\s+/g, '-')
-const projectLinks = Object.fromEntries(projects.map((p) => [slug(p.title), p.links[0]]))
+const umlauts: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
+const slug = (title: string) =>
+	title
+		.toLowerCase()
+		.replace(/[äöüß]/g, (ch) => umlauts[ch])
+		.replace(/\s+/g, '-')
+const projectLinks = Object.fromEntries(projects.map((p) => [slug(p.title), p.links[0] ?? null]))
 ---
 
 <div class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line font-mono text-[0.8rem] leading-[1.75] sm:text-sm lg:grid-cols-[1.35fr_1fr]">
@@ -219,7 +224,7 @@ const projectLinks = Object.fromEntries(projects.map((p) => [slug(p.title), p.li
 		const screen = root.querySelector<HTMLElement>('[data-terminal-screen]')!
 		const form = root.querySelector<HTMLFormElement>('[data-terminal-form]')!
 		const input = root.querySelector<HTMLInputElement>('[data-terminal-input]')!
-		const projects: Record<string, string> = JSON.parse(root.dataset.projects ?? '{}')
+		const projects: Record<string, string | null> = JSON.parse(root.dataset.projects ?? '{}')
 		const history: string[] = []
 		let cursor = 0
 		let busy = false
@@ -294,8 +299,10 @@ const projectLinks = Object.fromEntries(projects.map((p) => [slug(p.title), p.li
 				const name = (args[0] ?? '').replace(/\/$/, '')
 				const match = Object.keys(projects).find((p) => p === name || p.startsWith(name))
 				if (!name || !match) return print([`open: ${name || '<name>'}: not found. try "ls"`])
+				const href = projects[match]
+				if (!href) return print([`open: ${match}: private, nothing to open`])
 				print([`opening ${match}…`])
-				window.open(projects[match], '_blank', 'noopener')
+				window.open(href, '_blank', 'noopener')
 			},
 			contact: () => {
 				print(['scrolling to _contact-me…'])
