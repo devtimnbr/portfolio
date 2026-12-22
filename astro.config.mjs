@@ -21,8 +21,8 @@ export default defineConfig({
 	devToolbar: { enabled: false },
 	integrations: [
 		icon(),
-		// The imprint is noindex, so it stays out of the sitemap too.
-		sitemap({ filter: (page) => !page.endsWith('/imprint/') }),
+		// Imprint and privacy policy are noindex, so they stay out of the sitemap too.
+		sitemap({ filter: (page) => !/\/(imprint|privacy)\/$/.test(page) }),
 		// Svelte only renders c15t's preference dialog, loaded when a visitor opens it.
 		svelte(),
 		c15t({
